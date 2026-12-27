@@ -1,0 +1,58 @@
+er2.reduxcombatfeed|KillFeed|Enabled|Show recent kills from both sides in the upper left, including team kills.
+er2.reduxcombatfeed|KillFeed|Rows|Limit how many kills can appear in the feed at once.
+er2.reduxcombatfeed|KillFeed|FontSize|Set the feed text size in pixels at 1080p.
+er2.reduxcombatfeed|KillFeed|Seconds|Set how long each kill stays in the feed, including the fade.
+er2.reduxcombatfeed|KillFeed|FadeSeconds|Set how many seconds each entry takes to fade away.
+er2.reduxcombatfeed|KillFeed|BackgroundOpacity|Darken the background behind each feed entry. Zero makes it transparent.
+er2.reduxcombatfeed|KillFeed|MarginTop|Move the feed down from the top edge of the screen.
+er2.reduxcombatfeed|KillFeed|MarginLeft|Move the feed to the right from the left edge of the screen.
+er2.reduxcombatfeed|KillCards|Enabled|Show cards for your own enemy kills. Team kills never create a card.
+er2.reduxcombatfeed|KillCards|MaxCards|Limit how many of your recent kills appear together, up to three.
+er2.reduxcombatfeed|KillCards|Duration|Set the total time each card stays on screen, including fades.
+er2.reduxcombatfeed|KillCards|FadeIn|Set how quickly a new card becomes fully visible, in seconds.
+er2.reduxcombatfeed|KillCards|FadeOut|Set how long a card takes to disappear, in seconds.
+er2.reduxcombatfeed|KillCards|BackgroundOpacity|Darken the background behind each card. Zero makes it transparent.
+er2.reduxcombatfeed|KillCards|BottomY|Move the stack vertically. A value of 0.81 puts its bottom 81% down the screen.
+er2.reduxcombatfeed|KillCards|ShowDistance|Show the estimated straight-line distance at impact.
+er2.reduxcombatfeed|KillCards|ShowWeapon|Show the weapon, vehicle or cause of death when available.
+er2.reduxcombatfeed|KillCards|ShowHeadshots|Add a crosshair symbol to detected headshots.
+er2.reduxcombatfeed|Diagnostics|Enabled|Write CombatFeed event summaries to the BepInEx log for troubleshooting.
+er2.reduxminimap|General|Enabled|Show the minimap during missions.
+er2.reduxminimap|General|LiveConfigReload|Read changes saved in the minimap config file while the game is running.
+er2.reduxminimap|Display|SizeAt1080p|Set the width and height of the minimap in pixels at 1080p.
+er2.reduxminimap|Display|MarginAt1080p|Set the gap between the minimap and the screen edges at 1080p.
+er2.reduxminimap|Display|RangeMeters|Set the ground distance covered by the map. Higher values zoom out.
+er2.reduxminimap|Display|RotateWithPlayer|Rotate the map with your view. Turn this off to keep north at the top.
+er2.reduxminimap|Display|ShowCompass|Show compass markings around the minimap.
+er2.reduxminimap|Display|ShowHeadingDegrees|Show the direction you are facing in degrees above the map.
+er2.reduxminimap|Display|BorderWidthAt1080p|Change the width of the black outline. Set it to zero to hide the outline.
+er2.reduxminimap|Display|Circle|Switch between a circular and a square minimap.
+er2.reduxminimap|Display|OffsetX|Shift the map horizontally. Positive values move it to the right.
+er2.reduxminimap|Display|OffsetY|Shift the map vertically relative to its usual position.
+er2.reduxminimap|Display|ResolutionScaling|Scale the map and its offsets with the screen height.
+er2.reduxminimap|Layers|FeatureOpacity|Adjust buildings and roads independently of terrain. Set to 1 for full object opacity.
+er2.reduxminimap|Layers|AutoTerrain|Choose terrain by map. Iwo Jima uses the paper map. Cassino applies a warm tint to the terrain. Turn off to restore your saved manual blend. Buildings and roads remain independent.
+er2.reduxminimap|Layers|TopoOpacity|Turn off Automatic terrain selection to edit. 0 uses the original terrain, 1 uses the paper map. Values in between mix both layers.
+er2.reduxminimap|Markers|ShowObjectives|Show the active mission objectives on the minimap.
+er2.reduxminimap|Markers|ShowOrder|Show the current squad order on the minimap.
+er2.reduxminimap|Markers|ObjectiveMarkerScale|Scale objective markers relative to the objective font size.
+er2.reduxminimap|Markers|OrderMarkerScale|Change the size of the squad order icon.
+er2.reduxminimap|Markers|ObjectiveFontSize|Change the size of the letters marking objectives.
+er2.reduxminimap|Night Map|Enabled|Allow the map to darken at night without changing the saved map images.
+er2.reduxminimap|Night Map|Mode|Choose automatic switching or force the daytime or nighttime appearance.
+er2.reduxminimap|Night Map|AutoSource|Use sunlight or the in-game clock to switch automatically between day and night.
+er2.reduxminimap|Night Map|NightStartsHour|Set the hour when the night appearance starts in Clock mode.
+er2.reduxminimap|Night Map|DayStartsHour|Set the hour when the daytime appearance returns in Clock mode.
+er2.reduxminimap|Night Map|MapBrightness|Adjust the brightness of the base map at night. Markers stay unchanged.
+er2.reduxminimap|Night Map|FeatureBrightness|Adjust the brightness of buildings and roads at night.
+cochonnes.er2.immersiveeffects|Performance|QualityPreset|Low, Medium and High change the number and range of tracer lights, fires, explosions and flares. Choosing a preset overwrites those individual effects settings. Use Custom to keep your own values. Editing a controlled effect also switches to Custom. Gameplay effects such as stress, stamina and damage stay the same.
+er2.historicalir|General|Preset|Choose a Panther night vision profile. Select Custom to use the red, green and blue values in the Custom section. The ZG 1229 uses a separate profile.
+er2.historicalir|Historical.ZG1229|Preset|Choose a ZG 1229 profile independently of the Panther. The controls under Historical.ZG1229.Custom only affect the Custom profile.
+er2.personalmodpack.qol|01 - Infantry|Enabled|Controls AI infantry fire restrictions against tanks. Anti-tank units are exempt. Your own trigger is unaffected.
+er2.personalmodpack.qol|02 - Vehicle Collision|RockTraversalFastStart|Check for nearby rocks as you move instead of scanning the whole map during loading. Restart after changing this option.
+er2.personalmodpack.qol|03 - Vehicle MG|TankTargetVetoEnabled|Stop AI vehicle machine gunners from choosing tanks as targets. Restart after changing this option.
+
+er2.reduxminimap|Battle Hardened|WaypointRoutes|Follow active Battle Hardened staging waypoints. Turn off to draw direct routes instead. Requires squad arrows.
+er2.reduxminimap|Battle Hardened|WaypointPips|Mark the turn with a small outlined square when flank routes are enabled.
+er2.reduxminimap|Battle Hardened|HighlightOwn|Highlight your squad route in gold and replace its callsign initial with YOU when available.
+er2.reduxminimap|Battle Hardened|OwnNoSignal|Show only your active flank route during NO SIGNAL, using local squad data. Requires squad arrows and flank routes.

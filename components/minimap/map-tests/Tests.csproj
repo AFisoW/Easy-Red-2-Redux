@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net6.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="../map/TerrainProfiles.cs"/><Compile Include="../map/HqOptions.cs"/><Compile Include="../map/TacticalMath.cs"/><Compile Include="../map/LayerRevision.cs"/><Compile Include="../map/SupplyKind.cs"/><Compile Include="../map/Palette.cs"/><Compile Include="../map/MarkerSide.cs" Link="MarkerSide.cs"/></ItemGroup>
+</Project>

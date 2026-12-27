@@ -1,0 +1,19 @@
+# Build and test
+
+Use the .NET 6 SDK and local Easy Red 2 BepInEx IL2CPP core and generated interop assemblies. Tested offline with SDK 6.0.428. Run from the repository root in PowerShell. Substitute your own installation path.
+
+```powershell
+$refs = 'C:\Program Files (x86)\Steam\steamapps\common\Easy Red 2\BepInEx'
+dotnet build components/minimap/map -c Release -p:DebugType=None -p:BepInExDir="$refs"
+dotnet build components/configurator/config -c Release -p:DebugType=None -p:Refs="$refs"
+dotnet run --project components/minimap/map-tests
+dotnet run --project components/minimap/route-tests
+dotnet run --project components/configurator/tests -p:Refs="$refs" -- components/configurator/config/ReduxPlugins.txt
+dotnet run --project components/configurator/guard-tests
+```
+
+Install ER2.ReduxMinimap.dll or Redux.ModConfigurator.dll from the respective project's bin/Release directory. The configurator embeds the four profile text files at build time. Keep them alongside its project file.
+
+The 0.6.9 minimap profile embedded in Control Center 0.6.10 is intentionally retained. The test suite also checks the unchanged set of 63 settings against Minimap 0.6.10.
+
+The route and keyboard guard suites simulate external APIs. Verify actual IL2CPP hooks in the game. Test a clean map install without Immersive HUD, then with an existing cache. Check a flank order and radio loss in solo and co-op play.

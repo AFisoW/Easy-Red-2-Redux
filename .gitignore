@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.dll
+*.pdb
+*.zip
+*.log
+*.cfg
+Backup/
+BepInEx/
+ReduxInventory.txt
+Redux_Test_*.txt

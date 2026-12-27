@@ -1,0 +1,17 @@
+# DLL|BepInEx name or @GUID|plugin version or *|short title
+ER2_HistoricalIR_55C_Unified.dll|@er2.historicalir|0.5.0|Historical IR
+ER2_PersonalModpack_QoL.dll|@er2.personalmodpack.qol|0.1.20|Quality of Life
+ER2_RangeFinder_1.5.2.dll|@er2.rangefinder|1.5.2|Range Finder
+ER2RealismOverhaul.dll|@ca.antoi.er2.tacticalai|1.2.4|Realism Overhaul
+ModernUIOverhaul.dll|@com.er2.modernuioverhaul|1.0.2|Modern UI
+ER2DynamicWeather.dll|@cochonnes.er2.dynamicweather|2.6.32|Dynamic Weather
+ER2ImmersiveEffects.dll|@cochonnes.er2.immersiveeffects|1.23.9|Immersive Effects
+ER2ImmersiveHUD.dll|@cochonnes.er2.immersivehud|1.12.2|Immersive HUD
+ER2ScoreTracker.dll|@cochonnes.er2.scoretracker|0.1.9|Score Tracker
+ER2VehicleRealism.dll|@cochonnes.er2.vehiclerealism|1.9.26|Vehicle Realism
+ER2_DeathAnimationsBW.dll|@ER2_DeathAnimations|2.0.0|Death Animations
+ER2_FleshWoundsBW.dll|@ER2_FleshWounds|2.0.0|Flesh Wounds
+ER2_GoreBW.dll|@ER2_Gore|2.0.0|Gore
+ER2_ImpactFXBW.dll|@ER2_ImpactFX|2.0.0|Impact FX
+ER2_ReactiveRagdollBW.dll|@ER2_ReactiveRagdoll|2.0.0|Reactive Ragdoll
+ER2_RemoveStainsBW.dll|@ER2_RemoveStains|1.1.2|Remove Stains

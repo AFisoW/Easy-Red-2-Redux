@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net6.0</TargetFramework><OutputType>Exe</OutputType>
+  <Refs Condition="'$(Refs)'==''">C:\Program Files (x86)\Steam\steamapps\common\Easy Red 2\BepInEx</Refs>
+ </PropertyGroup>
+ <ItemGroup>
+  <Compile Include="../config/Profiles.cs"/>
+  <Compile Include="../config/SingleEdit.cs"/>
+  <Compile Include="../config/EditLogic.cs"/>
+  <Compile Include="../config/Confirmations.cs"/>
+  <EmbeddedResource Include="../config/ReduxManifest.txt" LogicalName="Redux.ReduxManifest.txt"/>
+  <EmbeddedResource Include="../config/ReduxPlugins.txt" LogicalName="Redux.ReduxPlugins.txt"/>
+  <EmbeddedResource Include="../config/KnownSettings.txt" LogicalName="Redux.KnownSettings.txt"/>
+  <Compile Include="../config/Discovery.cs"/>
+  <EmbeddedResource Include="../config/ReduxHelp.txt" LogicalName="Redux.ReduxHelp.txt"/>
+
+  <Reference Include="BepInEx.Core"><HintPath>$(Refs)/core/BepInEx.Core.dll</HintPath></Reference>
+  <Reference Include="SemanticVersioning"><HintPath>$(Refs)/core/SemanticVersioning.dll</HintPath></Reference>
+  <Compile Include="../config/ModFilter.cs"/>
+  <Compile Include="../config/DisplayVersion.cs"/>
+  <Compile Include="../config/Extras.cs"/>
+  <Compile Include="../config/Sections.cs"/>
+  <Compile Include="../config/Sidecars.cs"/>
+  <Compile Include="../config/Timing.cs"/>
+  <Compile Include="../config/RuntimeKeys.cs"/>
+  <Compile Include="../config/Help.cs"/>
+  <Compile Include="../config/Catalog.cs"/>
+  <Compile Include="../config/KeyboardMap.cs"/>
+  <Reference Include="UnityEngine.CoreModule"><HintPath>$(Refs)/interop/UnityEngine.CoreModule.dll</HintPath></Reference>
+ </ItemGroup>
+</Project>
