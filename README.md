@@ -5,10 +5,13 @@
 
 [![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)
 [![Download Redux Configurator](https://img.shields.io/badge/Download-Redux%20Configurator-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.6.11/GobbyLab-Redux-Configurator-v0.6.11.zip)
-[![Download QoL](https://img.shields.io/badge/Download-QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.1.22/GobbyLab-Redux-QoL-v0.1.22.zip)
+[![Download QoL](https://img.shields.io/badge/Download-QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.1.22/GobbyLab-Redux-QoL-v0.1.22.zip)<br>
 [![Download Map Data Pack](https://img.shields.io/badge/Download-Map%20Data%20Pack-735319?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip)
+[![Download GobbyLab Plugin Updater](https://img.shields.io/badge/Download-Plugin%20Updater-7543ad?style=for-the-badge)](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.1.0/GobbyLab.Plugin.Updater-1.1.0.zip)
 
 Each button downloads a separate ZIP. You can install each plugin on its own and update them independently.
+
+**Already have plugins installed?** Close Easy Red 2 and run the [GobbyLab Plugin Updater](https://github.com/AFisoW/GobbyLab-Plugin-Updater) outside the game folder to check for updates. For a first installation, use the individual plugin downloads above.
 
 **Using the Minimap for the first time?** Download the [Map Data Pack](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip) (413 MiB) if you don’t already have a compatible Immersive HUD map cache. The Configurator works without map data.
 
