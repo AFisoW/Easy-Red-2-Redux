@@ -13,7 +13,7 @@ using Il2CppInterop.Runtime.Attributes;
 using U=UnityEngine.Object;
 
 namespace Redux.Settings;
-[BepInPlugin("er2.reduxconfigurator","GobbyLab – Universal Mod Configuration & Control Center","0.6.11")]
+[BepInPlugin("er2.reduxconfigurator","Redux Control Center","0.6.12")]
 public sealed class Plugin:BasePlugin
 {
     internal static ConfigEntry<KeyCode> Key;
@@ -32,7 +32,7 @@ public sealed class Plugin:BasePlugin
         Manifest=Path.Combine(string.IsNullOrEmpty(location)?Path.Combine(Paths.PluginPath,"ER2_ReduxModConfigurator"):location,"ReduxManifest.txt");
         KeyboardGuard.Install();
         AddComponent<Window>();
-        Logger.LogInfo("GobbyLab – Universal Mod Configuration & Control Center ready. Hotkey "+Key.Value);
+        Logger.LogInfo("Redux Control Center ready. Hotkey "+Key.Value);
     }
 }
 public sealed partial class Window:MonoBehaviour
@@ -53,7 +53,7 @@ public sealed partial class Window:MonoBehaviour
         var last=groups.Count>index?new Location(groups[index].Id,groups[index].Rows[0].Section,page):new Location("","",0);
         ResetEditors();history.Clear();writer.ResetFiles();
         board=false;onlyClashes=false;selected=KeyCode.None;keyPage=0;
-        candidates.Clear();candidates.Add(("GobbyLab Control Center",Plugin.ToggleRow));
+        candidates.Clear();candidates.Add(("Redux Control Center",Plugin.ToggleRow));
         var hotSeen=new HashSet<(string,ConfigDefinition)>();
         pending=null;
         try{personal.Read();available=true;}catch(Exception e){available=false;Plugin.Logger.LogWarning(e.Message);}
@@ -113,7 +113,7 @@ public sealed partial class Window:MonoBehaviour
                     }
                     string prefix=$"{Path.GetFileName(location)} | {meta.GUID} | {meta.Version} | {Path.GetFileName(cfg.ConfigFilePath)}";
                     inventory.Add(prefix);
-                    Plugin.Logger.LogInfo($"Configurator: {title} {entries.Count} bound settings");
+                    Plugin.Logger.LogInfo($"Redux Control Center: {title} {entries.Count} bound settings");
                     foreach(var g in entries.GroupBy(x=>x.Section)){
                         var label=primary==null?Sections.Title(id,g.Key):g.Key switch{"Night Map"=>"Night mode","Day Map"=>"Day mode",_=>g.Key};
                         filter.All.Add(new Group(id,title,label,g.ToList(),meta.GUID,name));
@@ -146,7 +146,7 @@ public sealed partial class Window:MonoBehaviour
                         Side(snapshot);
                     }catch(Exception e){Plugin.Logger.LogWarning("Config discovery: "+path+" "+e.Message);}
                 }
-            }catch(Exception e){Plugin.Logger.LogWarning("Configurator: "+meta.GUID+" "+e.Message);}
+            }catch(Exception e){Plugin.Logger.LogWarning("Redux Control Center: "+meta.GUID+" "+e.Message);}
         }
         // Preserve Redux's section order, append newly discovered mods alphabetically.
         var order=packages.Select(m=>m.Id).Concat(extras.Select(r=>r.Identity.TrimStart('@'))).ToList();
@@ -167,7 +167,7 @@ public sealed partial class Window:MonoBehaviour
         if(blocker==null){
             var types=new Il2CppReferenceArray<Il2CppSystem.Type>(1);
             types[0]=Il2CppInterop.Runtime.Il2CppType.Of<RectTransform>();
-            blocker=new GameObject("Redux Configurator Input",types);
+            blocker=new GameObject("Redux Control Center Input",types);
             U.DontDestroyOnLoad(blocker);
             var canvas=blocker.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=32000;
             blocker.AddComponent<GraphicRaycaster>();

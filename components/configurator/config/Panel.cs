@@ -107,7 +107,7 @@ public sealed partial class Window
         Box(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.018f,.024f,.56f));
         Box(R(0,0,932+extra,PanelHeight),Ink);Box(R(0,0,932+extra,3),Gold);
         Text(R(24,7,320,26),"GobbyLab",18,Gold,true);
-        Text(R(24,32,331,44),"Universal Mod Configuration\n& Control Center",18,White,true);
+        Text(R(24,32,331,44),"Redux Control Center",21,White,true);
         if(Button(790+extra,8,116,32,Plugin.Key.Value+"   Close")){Close();return;}
         if(filter.Choices.Count>0){
             if(Button(365,8,410+extra,32,"",picking || filter.Selected>=0)){

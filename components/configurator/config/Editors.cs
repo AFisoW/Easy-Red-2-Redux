@@ -56,7 +56,7 @@ public sealed partial class Window
             if(!Equals(original,editing.Current))throw new InvalidOperationException("The mod changed this value. Cancel and reopen the editor.");
             var value=options==null?EditLogic.Parse(editing,buffer):draft;
             if(editing==Plugin.ToggleRow && value is KeyCode key && (key==KeyCode.None||key==KeyCode.Escape||key>=KeyCode.Mouse0))
-                throw new InvalidOperationException("Choose a keyboard key other than Escape for the Configurator.");
+                throw new InvalidOperationException("Choose a keyboard key other than Escape for Redux Control Center.");
             history.Commit(writer,editing,value);
             if(board)RefreshKeys();
             status=Equals(original,value)?"Value unchanged.":"Saved  /  "+editing.Label+"  /  "+editing.Badge;
@@ -67,7 +67,7 @@ public sealed partial class Window
         capturing=false;
         if(editing==Plugin.ToggleRow && board && bindings.Any(b=>b.Row.Game && b.Main==code)){failure="Reserved by a game action. Choose a different panel key.";return;}
         if(editing.Game&&code==KeyCode.None){failure="Choose a keyboard key or mouse button.";return;}
-        if(code==Plugin.Key.Value && editing!=Plugin.ToggleRow){failure="This key opens the Configurator. Choose another key.";return;}
+        if(code==Plugin.Key.Value && editing!=Plugin.ToggleRow){failure="This key opens Redux Control Center. Choose another key.";return;}
         if(editing.Entry?.SettingType==typeof(string))draft=code.ToString();
         else if(editing.Game || editing.Entry?.SettingType==typeof(KeyCode))draft=code;
         else{
