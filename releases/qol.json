@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "repository": "AFisoW/Easy-Red-2-Redux",
+  "component": "qol",
+  "pluginId": "er2.personalmodpack.qol",
+  "version": "0.1.22",
+  "tag": "qol-v0.1.22",
+  "asset": "GobbyLab-Redux-QoL-v0.1.22.zip",
+  "archiveSha256": "96b5a70a3cda7d75f61344b9f498a1b4c865ad81b677cb19b50bc9d56da1361c",
+  "dll": "ER2_PersonalModpack_QoL.dll",
+  "dllSha256": "c5687b728d25fc7d661217f7838f98f7ff57be7ca7e5fa7fbbf292b7d8d817de"
+}
