@@ -1,6 +1,6 @@
 # Build and test
 
-## Redux Minimap and GobbyLab Control Center
+## Redux Minimap and Redux Control Center
 
 Use the .NET 6 SDK and local Easy Red 2 BepInEx IL2CPP core and generated interop assemblies. Tested offline with SDK 6.0.428. Run from the repository root in PowerShell. Substitute your own installation path.
 
@@ -14,7 +14,7 @@ dotnet run --project components/configurator/tests -p:Refs="$refs" -- components
 dotnet run --project components/configurator/guard-tests
 ```
 
-Install ER2.ReduxMinimap.dll or Redux.ModConfigurator.dll from the respective project's bin/Release directory. GobbyLab Control Center (Redux Configurator) embeds the four profile text files at build time. Keep them alongside its project file.
+Install ER2.ReduxMinimap.dll or Redux.ModConfigurator.dll from the respective project's bin/Release directory. Redux Control Center embeds the four profile text files at build time. Keep them alongside its project file.
 
 The 0.6.9 minimap profile embedded in Control Center is intentionally retained. The test suite also checks the unchanged set of 63 settings against Minimap 0.6.10.
 

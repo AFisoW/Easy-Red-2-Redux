@@ -2,7 +2,7 @@
 
 [Current downloads](README.md#downloads) · [Installation and controls](docs/usage.md)
 
-GobbyLab Control Center is listed as Redux Configurator in the updater.
+Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
 ## Personal Modpack QoL 0.1.22
 
@@ -12,13 +12,13 @@ The existing AI vehicle MG filter remains limited to vehicle-mounted TurretMG ag
 
 [Tagged source](https://github.com/AFisoW/Easy-Red-2-Redux/tree/qol-v0.1.22)
 
-## GobbyLab Control Center 0.6.11
+## Redux Control Center 0.6.11
 
 F11 shows the QoL plugin version and marks both vehicle MG controls as LIVE for the supported build. Corrects display of the known older QoL version. The two rock traversal startup options still require a restart. No config reset needed.
 
 [Tagged source](https://github.com/AFisoW/Easy-Red-2-Redux/tree/configurator-v0.6.11)
 
-## GobbyLab Control Center 0.6.10
+## Redux Control Center 0.6.10
 - Filter keyboard polling and keyboard-based game actions while the panel is open.
 - Preserve shortcut capture and modifier detection. Suppress the closing key for the rest of the frame.
 - Report hook registration and release without logging typed text in the guard.

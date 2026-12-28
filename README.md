@@ -4,7 +4,7 @@
 ## Downloads
 
 [![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)
-[![Download GobbyLab Control Center](https://img.shields.io/badge/Download-Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.6.11/GobbyLab-Redux-Configurator-v0.6.11.zip)
+[![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.6.11/GobbyLab-Redux-Configurator-v0.6.11.zip)
 [![Download Personal Modpack QoL](https://img.shields.io/badge/Download-Personal%20Modpack%20QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.1.22/GobbyLab-Redux-QoL-v0.1.22.zip)<br>
 [![Download Map Data Pack](https://img.shields.io/badge/Download-Map%20Data%20Pack-735319?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip)
 [![Download GobbyLab Plugin Updater](https://img.shields.io/badge/Download-Plugin%20Updater-7543ad?style=for-the-badge)](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.1.0/GobbyLab.Plugin.Updater-1.1.0.zip)
@@ -20,7 +20,7 @@
 | Component | Version | Function |
 |---|---|---|
 | [Redux Minimap](components/minimap/map) | 0.6.10 | Rotating map, compass, orders, objectives, supplies and optional Battle Hardened routes |
-| [GobbyLab Control Center](components/configurator/config) | 0.6.11 | In-game configuration, search, undo and keyboard bindings |
+| [Redux Control Center](components/configurator/config) | 0.6.11 | In-game configuration, search, undo and keyboard bindings |
 | [Personal Modpack QoL](components/QoL) | 0.1.22 | Rock traversal and AI targeting filters. New Iwo Jima stones await a targeted vehicle test |
 
 ## Getting started
@@ -28,7 +28,7 @@
 Install the IL2CPP build of BepInEx used by your Easy Red 2 installation. Run the game once to generate the interop assemblies, then exit. Build the plugins using the [build guide](docs/build.md) or download the release packages. Install each DLL only once under BepInEx/plugins. Back up existing copies outside the plugin directory before replacing them.
 
 - **Redux Minimap** requires local [map data](docs/map-data.md). Use a compatible Immersive HUD cache or the separate data pack. No tactical AI plugin is required.
-- **GobbyLab Control Center** opens with F11. The updater lists it as **Redux Configurator**. Both names refer to the same plugin, `Redux.ModConfigurator.dll`. Install it only once.
+- **Redux Control Center** opens with F11. Older updater versions and ZIPs use **Redux Configurator**. The plugin file remains `Redux.ModConfigurator.dll`. Install it only once.
 - **Personal Modpack QoL** includes rock traversal and AI targeting filters. See [settings and compatibility](docs/usage.md#personal-modpack-qol).
 
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits and license scope](NOTICE.md)
