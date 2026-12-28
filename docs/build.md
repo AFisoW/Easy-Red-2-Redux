@@ -1,5 +1,7 @@
 # Build and test
 
+## Redux Minimap and GobbyLab Control Center
+
 Use the .NET 6 SDK and local Easy Red 2 BepInEx IL2CPP core and generated interop assemblies. Tested offline with SDK 6.0.428. Run from the repository root in PowerShell. Substitute your own installation path.
 
 ```powershell
@@ -12,13 +14,13 @@ dotnet run --project components/configurator/tests -p:Refs="$refs" -- components
 dotnet run --project components/configurator/guard-tests
 ```
 
-Install ER2.ReduxMinimap.dll or Redux.ModConfigurator.dll from the respective project's bin/Release directory. The configurator embeds the four profile text files at build time. Keep them alongside its project file.
+Install ER2.ReduxMinimap.dll or Redux.ModConfigurator.dll from the respective project's bin/Release directory. GobbyLab Control Center (Redux Configurator) embeds the four profile text files at build time. Keep them alongside its project file.
 
-The 0.6.9 minimap profile embedded in Control Center 0.6.10 is intentionally retained. The test suite also checks the unchanged set of 63 settings against Minimap 0.6.10.
+The 0.6.9 minimap profile embedded in Control Center is intentionally retained. The test suite also checks the unchanged set of 63 settings against Minimap 0.6.10.
 
 The route and keyboard guard suites simulate external APIs. Verify actual IL2CPP hooks in the game. Test a clean map install without Immersive HUD, then with an existing cache. Check a flank order and radio loss in solo and co-op play.
 
-## QoL
+## Personal Modpack QoL
 
 Use SDK 8 with .NET 6 targeting support and your generated BepInEx files. From the repository root in PowerShell, with $refs as above, run
 
