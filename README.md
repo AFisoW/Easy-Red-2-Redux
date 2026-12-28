@@ -4,16 +4,16 @@
 ## Downloads
 
 [![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)
-[![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.6.11/GobbyLab-Redux-Configurator-v0.6.11.zip)
+[![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.6.12/Redux-Control-Center-v0.6.12.zip)
 [![Download Personal Modpack QoL](https://img.shields.io/badge/Download-Personal%20Modpack%20QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.1.22/GobbyLab-Redux-QoL-v0.1.22.zip)<br>
 [![Download Map Data Pack](https://img.shields.io/badge/Download-Map%20Data%20Pack-735319?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip)
-[![Download GobbyLab Plugin Updater](https://img.shields.io/badge/Download-Plugin%20Updater-7543ad?style=for-the-badge)](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.1.0/GobbyLab.Plugin.Updater-1.1.0.zip)
+[![Download GobbyLab Plugin Updater](https://img.shields.io/badge/Download-Plugin%20Updater-7543ad?style=for-the-badge)](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.2.0/GobbyLab.Plugin.Updater-1.2.0.zip)
 
 **Choose the ZIP for the component you want.** Each plugin has its own version. GitHub’s “Latest” label applies to just one release. The buttons above point to the current downloads for each component.
 
 **Only the GobbyLab Plugin Updater updates itself automatically.** Starting with 1.2.0, it checks for a newer stable build at startup, verifies the signed ZIP and restarts before showing the window. It checks plugin versions but **never installs a plugin update until you click Update on that plugin’s row**.
 
-**Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/latest) before updating Redux Control Center. Older builds expect the former ZIP name.
+**Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.2.0/GobbyLab.Plugin.Updater-1.2.0.zip) before updating Redux Control Center. Older builds expect the former ZIP name.
 
 Close Easy Red 2 before updating plugins. Run the updater from a writable folder outside the game. For first-time plugin installations, use the individual downloads above.
 
@@ -24,7 +24,7 @@ Close Easy Red 2 before updating plugins. Run the updater from a writable folder
 | Component | Version | Function |
 |---|---|---|
 | [Redux Minimap](components/minimap/map) | 0.6.10 | Rotating map, compass, orders, objectives, supplies and optional Battle Hardened routes |
-| [Redux Control Center](components/configurator/config) | 0.6.11 | In-game configuration, search, undo and keyboard bindings |
+| [Redux Control Center](components/configurator/config) | 0.6.12 | In-game configuration, search, undo and keyboard bindings |
 | [Personal Modpack QoL](components/QoL) | 0.1.22 | Rock traversal and AI targeting filters. New Iwo Jima stones await a targeted vehicle test |
 
 ## Getting started
