@@ -27,6 +27,8 @@ internal static class DisplayVersion
         try{assembly=asm.GetName().Version?.ToString();}catch{}
         try{if(File.Exists(location))file=FileVersionInfo.GetVersionInfo(location).FileVersion;}catch{}
         if(string.IsNullOrWhiteSpace(file))try{file=asm.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;}catch{}
+        if (asm.GetName().Name=="ER2_PersonalModpack_QoL" && assembly=="1.0.0.0" &&
+            Version.TryParse(plugin,out var old) && old.Build==20 && old.Major==0 && old.Minor==1) return "0.1.20";
         return Highest(plugin,file,assembly);
     }
 }

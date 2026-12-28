@@ -50,7 +50,7 @@ er2.historicalir|General|Preset|Choose a Panther night vision profile. Select Cu
 er2.historicalir|Historical.ZG1229|Preset|Choose a ZG 1229 profile independently of the Panther. The controls under Historical.ZG1229.Custom only affect the Custom profile.
 er2.personalmodpack.qol|01 - Infantry|Enabled|Controls AI infantry fire restrictions against tanks. Anti-tank units are exempt. Your own trigger is unaffected.
 er2.personalmodpack.qol|02 - Vehicle Collision|RockTraversalFastStart|Check for nearby rocks as you move instead of scanning the whole map during loading. Restart after changing this option.
-er2.personalmodpack.qol|03 - Vehicle MG|TankTargetVetoEnabled|Stop AI vehicle machine gunners from choosing tanks as targets. Restart after changing this option.
+er2.personalmodpack.qol|03 - Vehicle MG|TankTargetVetoEnabled|Stop AI vehicle machine gunners from choosing tanks as targets. QoL 0.1.21 and later apply this on the next visibility check. Restart older versions.
 
 er2.reduxminimap|Battle Hardened|WaypointRoutes|Follow active Battle Hardened staging waypoints. Turn off to draw direct routes instead. Requires squad arrows.
 er2.reduxminimap|Battle Hardened|WaypointPips|Mark the turn with a small outlined square when flank routes are enabled.

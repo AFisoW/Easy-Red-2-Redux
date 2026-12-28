@@ -7,6 +7,14 @@ using Redux.Settings;
 using BepInEx.Configuration;
 void Check(bool test,string name){if(!test)throw new Exception(name);Console.WriteLine("PASS "+name);}
 {
+    var testFile=new ConfigFile(Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".cfg"),false){SaveOnConfigSet=false};
+    testFile.Bind("03 - Vehicle MG","TankTargetVetoEnabled",true,"AI MG");
+    testFile.Bind("02 - Vehicle Collision","RockTraversalFastStart",true,"startup");
+    foreach(var v in new[]{new Version(0,1,20),new Version(0,1,21),new Version(0,1,22)}){
+        var items=Discovery.Bind(testFile,testFile.Keys,"er2.personalmodpack.qol","ER2_PersonalModpack_QoL","er2.personalmodpack.qol",null,false,v);
+        Check(items.Single(x=>x.Section=="03 - Vehicle MG").Timing==(v.Build==20?"RESTART":"LIVE"),"MG "+v);
+        Check(items.Single(x=>x.Section=="02 - Vehicle Collision").Restart,"FastStart "+v);
+    }
     string lab63=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString())).FullName;
     try{
         const string owner="cochonnes.er2.vehiclerealism";

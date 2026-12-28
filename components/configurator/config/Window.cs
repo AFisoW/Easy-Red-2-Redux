@@ -13,7 +13,7 @@ using Il2CppInterop.Runtime.Attributes;
 using U=UnityEngine.Object;
 
 namespace Redux.Settings;
-[BepInPlugin("er2.reduxconfigurator","GobbyLab – Universal Mod Configuration & Control Center","0.6.10")]
+[BepInPlugin("er2.reduxconfigurator","GobbyLab – Universal Mod Configuration & Control Center","0.6.11")]
 public sealed class Plugin:BasePlugin
 {
     internal static ConfigEntry<KeyCode> Key;
@@ -98,7 +98,7 @@ public sealed partial class Window:MonoBehaviour
                     var path=Path.GetFullPath(cfg.ConfigFilePath);
                     if(!shown.TryGetValue(path,out var seen))shown[path]=seen=new();
                     var primary=ReferenceEquals(cfg,loaded.Config)?core:null;
-                    var entries=Discovery.Bind(cfg,cfg.Keys.Where(k=>seen.Add(k)),meta.GUID,an.Name,id,primary,watched);
+                    var entries=Discovery.Bind(cfg,cfg.Keys.Where(k=>seen.Add(k)),meta.GUID,an.Name,id,primary,watched,System.Version.TryParse(meta.Version.ToString(),out var parsedVersion)?parsedVersion:null);
                     if(entries.Count==0)return;
                     if(primary!=null)Plugin.Logger.LogInfo($"Loaded {meta.GUID} {entries.Count}/{cfg.Count} settings");
                     foreach(var row in entries){

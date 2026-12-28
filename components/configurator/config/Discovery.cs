@@ -22,7 +22,7 @@ internal static class Discovery {
             ??matches.FirstOrDefault(r=>r.Version=="*" && r.Match(location,id,name,version))
             ??matches.FirstOrDefault(r=>r.Identity=="@"+id && owners.Contains((id,assembly)));
     }
-    internal static List<Setting> Bind(ConfigFile file,IEnumerable<ConfigDefinition> keys,string id,string assembly,string module,Package profile,bool watched=false){
+    internal static List<Setting> Bind(ConfigFile file,IEnumerable<ConfigDefinition> keys,string id,string assembly,string module,Package profile,bool watched=false,Version pluginVersion=null){
         var todo=new HashSet<ConfigDefinition>(keys);
         var rows=new List<Setting>();
         var all=Profiles.FileTiming(file);
@@ -51,7 +51,9 @@ internal static class Discovery {
             // Only a live Vehicle Realism ConfigWatch registration proves file-wide reload.
             var fallback=watched && id=="cochonnes.er2.vehiclerealism" && assembly=="ER2VehicleRealism"
                 && (module==id+".planes" || module==id+".tanks") ? "AUTO RELOAD" : null;
-            var row=Timing.Configure(audited?id:"",Extras.Bind(file,key),null,all??fallback);
+            var mgLive=audited && id=="er2.personalmodpack.qol" && key.Section=="03 - Vehicle MG"
+                && key.Key=="TankTargetVetoEnabled" && pluginVersion!=null && pluginVersion>=new Version(0,1,21);
+            var row=Timing.Configure(audited?id:"",Extras.Bind(file,key),mgLive?"LIVE":null,all??fallback);
             if(row!=null)rows.Add(row);
         }
         return rows;
