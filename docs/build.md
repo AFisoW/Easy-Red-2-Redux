@@ -17,3 +17,15 @@ Install ER2.ReduxMinimap.dll or Redux.ModConfigurator.dll from the respective pr
 The 0.6.9 minimap profile embedded in Control Center 0.6.10 is intentionally retained. The test suite also checks the unchanged set of 63 settings against Minimap 0.6.10.
 
 The route and keyboard guard suites simulate external APIs. Verify actual IL2CPP hooks in the game. Test a clean map install without Immersive HUD, then with an existing cache. Check a flank order and radio loss in solo and co-op play.
+
+## QoL
+
+Use SDK 8 with .NET 6 targeting support and your generated BepInEx files. From the repository root in PowerShell, with $refs as above, run
+
+```powershell
+$Game = Split-Path -Parent $refs
+& ./components/QoL/build.ps1 -Game $Game
+dotnet run --project components/hook-tests
+```
+
+QoL generates local reference paths. Keep References.local.props out of Git. The hook tests use synthetic types by default.

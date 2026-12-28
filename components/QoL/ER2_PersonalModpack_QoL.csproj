@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.1.22</Version>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <AssemblyName>ER2_PersonalModpack_QoL</AssemblyName>
+    <RootNamespace>ER2PersonalModpack.QoL</RootNamespace>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <!-- Rock traversal catalogue by sfg1145. Name MUST match original manifest lookup. -->
+  <ItemGroup>
+    <EmbeddedResource Include="upstream_sfg1145_Rockfix012/RockTraversal.ClusterCollision"
+                      LogicalName="RockTraversal.ClusterCollision" />
+  </ItemGroup>
+  <!-- Generated locally by build.ps1. Never bundle third-party game assemblies. -->
+  <Import Project="References.local.props" Condition="Exists('References.local.props')" />
+</Project>

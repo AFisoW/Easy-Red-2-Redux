@@ -14,3 +14,5 @@ For the GobbyLab code in the Redux Minimap and Control Center plugins, the copyr
 - Thanks to Powder for cache support and testing, and to [sudravirodhin](https://github.com/sudravirodhin/easy-red-2-ai) for Battle Hardened interoperability. No Battle Hardened implementation or binary is included.
 
 References to other mods in configuration profiles identify supported settings. They do not distribute those mods.
+
+- Personal Modpack QoL incorporates adapted sfg1145 Rockfix 0.1.12 code and its embedded RockTraversal.ClusterCollision catalogue, distributed with permission under GPL-3.0-only. GobbyLab changed streaming, hook detection and obstacle handling. Thanks to sfg1145 and Draxemir for the Rockfix and AI Tank Ignore references. No implementation from Rockfix 0.1.27 or AI Tank Ignore 1.2.0 was imported.
