@@ -1,14 +1,22 @@
 # Easy Red 2 Redux
 **GobbyLab** · Two independently versioned plugins for Easy Red 2 on Windows.
 
-[Release downloads](https://github.com/AFisoW/Easy-Red-2-Redux/releases) · [Build from source](docs/build.md) · [Installation and controls](docs/usage.md)
+## Downloads
 
-Choose the ZIP for the plugin you want. New minimap users without an existing cache also need the separate map data pack. The two plugins can be updated independently.
+[![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)
+[![Download Redux Configurator](https://img.shields.io/badge/Download-Redux%20Configurator-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.6.10/GobbyLab-Redux-Configurator-v0.6.10.zip)
+[![Download Map Data Pack](https://img.shields.io/badge/Download-Map%20Data%20Pack-735319?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip)
+
+Each button downloads a separate ZIP. You can install either plugin on its own and update them independently.
+
+**Using the Minimap for the first time?** Download the [Map Data Pack](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip) (413 MiB) if you don’t already have a compatible Immersive HUD map cache. The Configurator works without map data.
+
+[All releases](https://github.com/AFisoW/Easy-Red-2-Redux/releases) · [Installation and controls](docs/usage.md) · [Map data setup](docs/map-data.md) · [Build from source](docs/build.md)
 
 | Component | Version | Function |
 |---|---|---|
 | [Redux Minimap](components/minimap/map) | 0.6.10 | Rotating map, compass, orders, objectives, supplies and optional Battle Hardened routes |
-| [Universal Mod Configuration & Control Center](components/configurator/config) | 0.6.10 | In-game configuration, search, undo and keyboard bindings |
+| [Redux Configurator](components/configurator/config) (Universal Mod Configuration & Control Center) | 0.6.10 | In-game configuration, search, undo and keyboard bindings |
 
 ## Getting started
 
