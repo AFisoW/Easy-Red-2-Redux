@@ -4,6 +4,8 @@
 
 **Redux Control Center** is the plugin shown as **Redux Configurator** in Updater 1.1.0 and **Universal Mod Configuration & Control Center** in game through 0.6.11. Install one copy of `Redux.ModConfigurator.dll`.
 
+**Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/latest) before updating Redux Control Center. Older builds expect the former ZIP name.
+
 Press F11 from the menu or a mission. Use Ctrl+F to search. Select a value to edit it. Ctrl+Z restores the last changed setting in this session. Close with F11 or use Escape to back out of active editors first. The Hotkeys view offers QWERTZ and QWERTY layouts, conflict indicators and native game bindings.
 
 LIVE settings apply immediately or on the next relevant action. AUTO RELOAD depends on the target plugin. NEXT MISSION and RESTART REQUIRED describe deferred changes. UNVERIFIED means timing is unknown. A personal timing label only records an observation.

@@ -4,6 +4,15 @@
 
 Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
+## Redux Control Center 0.6.12
+
+- Renamed Redux Configurator to **Redux Control Center** in the F11 panel, hotkey list and plugin messages. The GobbyLab label stays visible.
+- The download is now `Redux-Control-Center-v0.6.12.zip`. Keep your existing settings and replace the single `Redux.ModConfigurator.dll` in its existing folder. The plugin ID, F11 default and configuration file are unchanged.
+
+**Only the GobbyLab Plugin Updater updates itself automatically.** Starting with 1.2.0, it checks for a newer stable build at startup, verifies the signed ZIP and restarts before showing the window. It checks plugin versions but **never installs a plugin update until you click Update on that plugin’s row**.
+
+**Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/latest) before updating Redux Control Center. Older builds expect the former ZIP name.
+
 ## Personal Modpack QoL 0.1.22
 
 Retains the adapted sfg1145 Rockfix 0.1.12 integration and cluster catalogue. Adds a guarded fallback for renamed map-prop callbacks, checks for invalid terrain data and a narrow Iwo Jima cliff_rock_1b rule. Cassino confirmed an actual callback and local incremental indexing. **A targeted vehicle test on the new Iwo Jima rocks is still pending.**

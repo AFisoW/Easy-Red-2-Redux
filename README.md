@@ -11,7 +11,11 @@
 
 **Choose the ZIP for the component you want.** Each plugin has its own version. GitHub’s “Latest” label applies to just one release. The buttons above point to the current downloads for each component.
 
-**Already have plugins installed?** Close Easy Red 2 and run the [GobbyLab Plugin Updater](https://github.com/AFisoW/GobbyLab-Plugin-Updater) outside the game folder to check for updates. For a first installation, use the individual plugin downloads above.
+**Only the GobbyLab Plugin Updater updates itself automatically.** Starting with 1.2.0, it checks for a newer stable build at startup, verifies the signed ZIP and restarts before showing the window. It checks plugin versions but **never installs a plugin update until you click Update on that plugin’s row**.
+
+**Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/latest) before updating Redux Control Center. Older builds expect the former ZIP name.
+
+Close Easy Red 2 before updating plugins. Run the updater from a writable folder outside the game. For first-time plugin installations, use the individual downloads above.
 
 **Using the Minimap for the first time?** Download the [Map Data Pack](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip) (413 MiB) if you don’t already have a compatible Immersive HUD map cache. Control Center and QoL work without map data.
 
