@@ -10,7 +10,7 @@ Close Easy Red 2. Install BepInEx IL2CPP and run once. Back up existing files ou
 
 [Tagged source](https://github.com/AFisoW/Easy-Red-2-Redux/tree/qol-v0.1.22)
 
-## Configurator 0.6.11
+## Control Center 0.6.11
 
 F11 shows the QoL plugin version and marks both vehicle MG controls as LIVE for the supported build. Corrects display of the known older QoL version. The two rock traversal startup options still require a restart. No config reset needed.
 
