@@ -6,14 +6,13 @@ namespace Redux.Settings;
 
 public sealed partial class Window
 {
-    // The game can keep a hidden settings hierarchy alive throughout a mission.
-    // Never let its rows replace the list backed by SavableData.
-    readonly System.Collections.Generic.List<GameOption> mirroredRows=new();
-    bool showMirror;
-    int nativeTab=-1,nativeCount=-1;
-    IntPtr nativeRoot;
+    readonly System.Collections.Generic.List<GameOption> combinedRows=new();
     float nextScan;
-    [HideFromIl2Cpp] void ClearNative(){showMirror=false;mirroredRows.Clear();nativeTab=nativeCount=-1;nativeRoot=IntPtr.Zero;nextScan=0;}
+    IntPtr nativeRoot;
+    int nativeTab,nativeCount;
+    [HideFromIl2Cpp] void ClearNative(){
+        combinedRows.Clear();nativeRoot=IntPtr.Zero;nextScan=0;
+    }
     [HideFromIl2Cpp] void UseOriginalMenu(bool active){
         if(!active){
             var menu=MainMenu.instance;
@@ -27,9 +26,6 @@ public sealed partial class Window
         requestedPause=false;
         Close();
     }
-    [HideFromIl2Cpp] void ReturnToGeneral(string reason){
-        ClearNative();optionPage=0;notice=reason;
-    }
     [HideFromIl2Cpp] void NativeHeader(){
         try{
             var ui=SettingsGUI_V2.instance;
@@ -40,32 +36,17 @@ public sealed partial class Window
                 else {requestedPause=false;Close();}
                 return;
             }
-            if(!showMirror){
-                Text(R(245+extra,144,242,34),"Easy Red 2 settings",16,Gold,true);
-                if(active && Button(490+extra,144,175,34,"Mirror controls")){
-                    showMirror=true;optionPage=0;notice="";
-                }else return;
-            }
-            if(!active || Button(490+extra,144,175,34,"< General")){
-                ReturnToGeneral("");return;
-            }
-            if(Button(245+extra,144,55,34,"<")){ui.SettingsTabLeft();nextScan=0;optionPage=0;return;}
-            if(Button(307+extra,144,55,34,">")){ui.SettingsTabRight();nextScan=0;optionPage=0;return;}
-            Text(R(370+extra,144,115,34),ui.title?.text??"Settings",14,Gold,true);
+            Text(R(245+extra,144,430,34),"Current player settings. Changes save immediately.",15,Muted);
             int tab=SettingsGUI_V2.currentOpenedMenu;
+            if(!active || category>=2 || tab==(int)Corvostudio.SettingsData.SettingsPage.controls){
+                if(nativeRoot!=IntPtr.Zero || combinedRows.Count!=gameRows.Count){ClearNative();combinedRows.AddRange(gameRows);}
+                return;
+            }
             var root=ui.contentPage;
-            if(tab!=nativeTab || root.Pointer!=nativeRoot || root.childCount!=nativeCount){
-                if(tab!=nativeTab)optionPage=0;
-                nativeRoot=root.Pointer;nativeTab=tab;nativeCount=root.childCount;
-                nextScan=0;mirroredRows.Clear();
-                notice="Reading active controls...";
-            }
-            if(Time.unscaledTime<nextScan)return;
+            if(tab==nativeTab && nativeRoot==root.Pointer && nativeCount==root.childCount && Time.unscaledTime<nextScan)return;
+            nativeTab=tab;nativeRoot=root.Pointer;nativeCount=root.childCount;
             nextScan=Time.unscaledTime+1;
-            mirroredRows.Clear();
-            if(tab==(int)Corvostudio.SettingsData.SettingsPage.controls){
-                ReturnToGeneral("Use Hotkeys for keyboard controls or use the original menu.");return;
-            }
+            combinedRows.Clear();combinedRows.AddRange(gameRows);
             for(int i=0;i<root.childCount;i++){
                 var child=root.GetChild(i);
                 if(!child.gameObject.activeInHierarchy)continue;
@@ -73,6 +54,10 @@ public sealed partial class Window
                 string title=null;
                 foreach(var t in texts)if(!string.IsNullOrWhiteSpace(t.text)){title=t.text.Trim();break;}
                 if(string.IsNullOrEmpty(title))continue;
+                var rawTitle=title;
+                var labelParts=GameOption.NativeTitle(rawTitle);
+                title=labelParts.Title;
+                if(GameOption.ExtraTab(title)!=category || combinedRows.Exists(r=>string.Equals(r.Title,title,StringComparison.OrdinalIgnoreCase)))continue;
                 var sliders=child.GetComponentsInChildren<Slider>(false);
                 var drops=child.GetComponentsInChildren<Dropdown>(false);
                 var toggles=child.GetComponentsInChildren<Toggle>(false);
@@ -86,7 +71,7 @@ public sealed partial class Window
                     string Read(){
                         Check(slider);
                         for(int k=texts.Length-1;k>=0;k--)
-                            if(texts[k]!=null && !string.IsNullOrWhiteSpace(texts[k].text) && texts[k].text.Trim()!=title)
+                            if(texts[k]!=null && !string.IsNullOrWhiteSpace(texts[k].text) && texts[k].text.Trim()!=rawTitle)
                                 return texts[k].text.Trim();
                         return slider.value.ToString("0.####");
                     }
@@ -97,13 +82,19 @@ public sealed partial class Window
                         slider.value=Mathf.Clamp(slider.value+dir*step,slider.minValue,slider.maxValue);
                     }
                     var row=new GameOption(title,false,Read,Change);
-                    // Only convert a native percent when its live bounds and label agree.
-                    if(slider.minValue==0 && slider.maxValue==1 && !slider.wholeNumbers && Read().TrimEnd().EndsWith("%")){
-                        float Get(){Check(slider);return slider.value;}
-                        void Set(float value){Check(slider);slider.value=value;}
-                        row=row with {Editor=section=>GameOption.PercentageField(title,section,Get,Set)};
+                    var range=GameRange.Native(slider.minValue,slider.maxValue,slider.wholeNumbers,Read());
+                    if(range.Contains(slider.value)){
+                        float Get(){
+                            Check(slider);
+                            if(slider.minValue!=range.Low || slider.maxValue!=range.High || slider.wholeNumbers!=range.Whole)
+                                throw new InvalidOperationException("Slider range changed. Reopen this setting.");
+                            return slider.value;
+                        }
+                        void Set(float value){Get();slider.value=value;}
+                        var label=range.Scale==100?title+" (%)":title;
+                        row=row with {Editor=range.Row(label,Get,Set).Editor};
                     }
-                    mirroredRows.Add(row);
+                    combinedRows.Add(row with {Warning=labelParts.Warning});
                 }else if(drops.Length==1){
                     var list=drops[0];if(!Ready(list) || list.options.Count<1)continue;
                     string[] Names(){
@@ -116,16 +107,14 @@ public sealed partial class Window
                     string Caption(){Check(list);return list.options[list.value]?.text??"Unnamed";}
                     var dropdown=GameOption.NativeList(title,Names,
                         ()=>{Check(list);return list.value;},index=>{Check(list);list.value=index;});
-                    mirroredRows.Add(dropdown with {Read=Caption});
+                    combinedRows.Add(dropdown with {Read=Caption,Warning=labelParts.Warning});
                 }else{
                     var toggle=toggles[0];if(!Ready(toggle))continue;
                     string Read(){Check(toggle);return toggle.isOn?"ON":"OFF";}
                     void Change(int dir){Check(toggle);toggle.isOn=!toggle.isOn;}
-                    mirroredRows.Add(new GameOption(title,true,Read,Change));
+                    combinedRows.Add(new GameOption(title,true,Read,Change){Warning=labelParts.Warning});
                 }
             }
-            if(mirroredRows.Count==0){ReturnToGeneral("No active game controls. Showing general settings.");return;}
-            notice=mirroredRows.Count+" controls. Use the original menu for presets, devices and other special actions.";
-        }catch(Exception e){ReturnToGeneral(e.Message);}
+        }catch(Exception e){ClearNative();combinedRows.AddRange(gameRows);notice=e.Message;}
     }
 }

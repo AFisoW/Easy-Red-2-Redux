@@ -4,6 +4,14 @@
 
 Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
+## Redux Control Center 0.7.1
+
+- Reopen F11 at your last mod, search, hotkey view or game settings page during the same session. The LUT picker returns to the active filter’s page. Unsaved edits are discarded.
+- Find **General** beside Gameplay, Graphics and Sound. Supported controls from an open ER2 tab now appear in their category. The separate Mirror controls view is gone.
+- Type a number or drag a slider for supported game values. Control Center remembers verified slider ranges across restarts for the same game build. Player values still come from ER2.
+- Added support for Objective UI, plane controls, sight blur and the frame cap when ER2 supplies the choices. Camera distance, furniture density and gun position use verified ranges.
+- Show the Control Center version in gold and render distance warnings in orange without markup.
+
 ## Redux Combat Feed 0.2.3
 
 - Added the standalone battlefield feed and personal kill cards. Default limits remain six lines and three cards.

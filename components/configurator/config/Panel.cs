@@ -103,11 +103,15 @@ public sealed partial class Window
         if(!click||!over)return false;
         click=false;return true;
     }
+    [HideFromIl2Cpp] void Brand(float x,float y){
+        Text(R(x,y,250,42),"Redux Control Center",21,White,true);
+        Text(R(x+252,y,83,42),Plugin.Badge,16,Gold,true);
+    }
     [HideFromIl2Cpp] void DrawPanel(){
         Box(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.018f,.024f,.56f));
         Box(R(0,0,932+extra,PanelHeight),Ink);Box(R(0,0,932+extra,3),Gold);
         Text(R(24,7,320,26),"GobbyLab",18,Gold,true);
-        Text(R(24,32,331,44),"Redux Control Center",21,White,true);
+        Brand(24,33);
         if(Button(790+extra,8,116,32,Plugin.Key.Value+"   Close")){Close();return;}
         if(filter.Choices.Count>0){
             if(Button(365,8,410+extra,32,"",picking || filter.Selected>=0)){
@@ -120,7 +124,7 @@ public sealed partial class Window
         if(!picking)Toolbar();
         if(!paint && !picking && pending==null && editing==null && Button(570+extra,729,162,32,"Game Settings",true)){OpenOptions(0);return;}
         if(!paint && !picking && Button(747+extra,729,159,32,"Hotkeys",true)){
-            sourceFilter=0;ReadKeys();board=true;searchFocus=false;hovered=null;status="Click a layout to save it. Mod timing still applies.";
+            ReadKeys();board=true;searchFocus=false;hovered=null;status="Click a layout to save it. Mod timing still applies.";
             Plugin.Logger.LogInfo($"Hotkeys: {bindings.Count(b=>b.Main!=KeyCode.None)} assigned, {byCode.Count} distinct main keys");
             return;
         }

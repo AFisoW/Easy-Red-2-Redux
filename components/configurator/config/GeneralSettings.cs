@@ -12,25 +12,45 @@ internal static class SliderLimits
 {
     internal static readonly Dictionary<string,GameRange> Known=new();
     static bool warned;
+    static string path,build;
+    static void Persist(){
+        try{RangeCache.Save(path,build,Known);}
+        catch(Exception e){Plugin.Logger.LogWarning("Slider range cache unavailable: "+e.Message);}
+    }
     internal static void Install(){
+        try{
+            var guid=Application.buildGUID;
+            if(Guid.TryParse(guid,out var id) && id!=Guid.Empty){
+                path=System.IO.Path.Combine(BepInEx.Paths.ConfigPath,"ReduxSliderRanges.txt");
+                build="1/"+id.ToString("N")+"/"+Application.version+"/"+typeof(SettingSlider).Module.ModuleVersionId;
+                foreach(var pair in RangeCache.Load(path,build))Known[pair.Key]=pair.Value;
+            }
+            Plugin.Logger.LogInfo($"Slider cache restored={Known.Count} persistent={build!=null}");
+        }catch(Exception e){Plugin.Logger.LogWarning("Slider cache skipped: "+e.Message);}
         try{
             var method=typeof(SettingSlider).GetMethod(nameof(SettingSlider.Create));
             new Harmony("er2.reduxconfigurator.sliders").Patch(method,postfix:new HarmonyMethod(typeof(SliderLimits),nameof(Observe)));
         }catch(Exception e){Plugin.Logger.LogWarning("Game slider bounds unavailable: "+e.Message);}
     }
-    static void Observe(SettingSlider __instance){
+    internal static void Observe(SettingSlider __instance){
         try{
             var key=__instance.property?.Name;
-            if(key is not ("fieldOfView" or "analogSensibilityMultiplier" or "analogSensibilityAimingMultiplier"))return;
-            Known.Remove(key);
+            if(!RangeCache.Supported(key))return;
             var owner=__instance.property_class;
             if(owner==null || !SavableData.IsDataLoaded())return;
-            var expected=key=="fieldOfView"?SavableData.Settings.system.Pointer:SavableData.Settings.controls.Pointer;
+            var expected=key switch{
+                "fieldOfView"=>SavableData.Settings.system.Pointer,
+                "gun_pos_x" or "gun_pos_y" or "gun_pos_z" or "forniture_density"=>SavableData.Settings.graphic.Pointer,
+                _=>SavableData.Settings.controls.Pointer
+            };
             if(owner.Pointer!=expected)return;
             var range=new GameRange(__instance.minValue,__instance.maxValue,__instance.visualizeMultiplier,
                 __instance.wholeNumbers || key=="fieldOfView");
-            if(!range.Valid)return;
-            Known[key]=range;
+            if(!range.Valid){if(Known.Remove(key))Persist();return;}
+            if(!Known.TryGetValue(key,out var previous) || previous!=range){
+                Known[key]=range;
+                Persist();
+            }
             Plugin.Logger.LogInfo($"Game slider {key} bounds {range.Low}..{range.High}, scale {range.Scale}");
         }catch(Exception e){
             if(!warned){warned=true;Plugin.Logger.LogWarning("Could not read slider bounds: "+e.Message);}
@@ -41,7 +61,7 @@ internal static class SliderLimits
 public sealed partial class Window
 {
     [HideFromIl2Cpp] void GeneralRows(GameSettingsSystem s,GameSettingsGraphic g,GameSettingsControls c,Func<bool> current,Action save){
-        void Require(){if(!current())throw new InvalidOperationException("Reopen Game menu. The profile changed.");}
+        void Require(){if(!current())throw new InvalidOperationException("Reopen General. The profile changed.");}
         void Choice(string label,Func<string> read,Func<string[]> list,Action<string> apply){
             string Read(){Require();return read();}
             gameRows.Add(GameOption.Picker(label,Read,list,apply));
@@ -58,6 +78,7 @@ public sealed partial class Window
         void Number(string label,string id,Func<float> read,Action<float> set){
             float Get(){Require();return read();}
             if(!SliderLimits.Known.TryGetValue(id,out var range) || !range.Contains(Get())){
+                missingRanges=true;
                 gameRows.Add(new GameOption(label,false,()=>Get().ToString("0.####",EditLogic.Inv)+"  (raw)",null));
                 return;
             }
@@ -134,7 +155,7 @@ public sealed partial class Window
                 string[] List(){
                     Require();
                     if(ui==null || SettingsGUI_V2.instance?.Pointer!=ui.Pointer)
-                        throw new InvalidOperationException("Reopen Game menu.");
+                        throw new InvalidOperationException("Reopen General.");
                     var native=ui.GetAvailableLUTs();
                     var items=new string[native?.Count??0];
                     for(int i=0;i<items.Length;i++)items[i]=native[i]?.text;
@@ -183,8 +204,6 @@ public sealed partial class Window
         }
         gameRows.Add(fallback with {Editor=LutEditor});
         gameRows.Add(GameOption.Switch("Enable sensitive content",()=>s.disable_censorship,v=>s.disable_censorship=v,current,save));
-        notice=gameRows.Any(row=>row.Change==null && row.Editor==null)
-            ?"Raw values are read-only. Open the original Settings once, then return here to load available slider ranges."
-            :"Click a value to edit it. Sound levels are in Sound. Keyboard bindings are in Hotkeys.";
+        notice="Click a value to edit it. Sound levels are in Sound. Keyboard bindings are in Hotkeys.";
     }
 }

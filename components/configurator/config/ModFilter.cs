@@ -46,6 +46,11 @@ internal sealed class ModFilter
         Search(Query);
         Center();
     }
+    internal void Restore(string owner,string search){
+        int next=Choices.FindIndex(m=>m.Id==owner);
+        Select(next);
+        Search(next>=0 || owner=="" ? search : "");
+    }
     internal void Center()=>Offset=Math.Max(0,Selected)/Limit*Limit;
     internal void Scroll(int delta)=>Offset=Math.Clamp(Offset+delta*Limit,0,Math.Max(0,(Choices.Count-1)/Limit*Limit));
 }

@@ -45,7 +45,11 @@ public sealed partial class Window
         original=draft=row.Current;editing=row;
         capturing=row.Type=="key" && !listOnly;
         if(row.Type=="key")options=keys;
-        else if(row.Choices!=null)options=row.Choices;
+        else if(row.Choices!=null){
+            options=row.Choices;
+            if(gamePage && row.Label=="Color correction")
+                offset=Math.Max(0,Array.IndexOf(options,original as string))/8*8;
+        }
         else{
             buffer=row.Type=="structured"?row.Entry.GetSerializedValue():EditLogic.Format(original);
             selectAll=true;caret=buffer.Length;

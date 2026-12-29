@@ -13,9 +13,11 @@ using Il2CppInterop.Runtime.Attributes;
 using U=UnityEngine.Object;
 
 namespace Redux.Settings;
-[BepInPlugin("er2.reduxconfigurator","Redux Control Center","0.7.0")]
+[BepInPlugin("er2.reduxconfigurator","Redux Control Center",Plugin.Release)]
 public sealed class Plugin:BasePlugin
 {
+    internal const string Release="0.7.1";
+    internal const string Badge="v"+Release;
     internal static ConfigEntry<KeyCode> Key;
     internal static ConfigEntry<string> Layout;
     internal static Setting LayoutRow,ToggleRow;
@@ -51,9 +53,11 @@ public sealed partial class Window:MonoBehaviour
     Dictionary<string,string> hints;
     [HideFromIl2Cpp]
     void ReadMods(){
+        var owner=filter.Selected<0?"":filter.Choices[filter.Selected].Id;
+        var search=filter.Query;
         var last=groups.Count>index?new Location(groups[index].Id,groups[index].Rows[0].Section,page):new Location("","",0);
         ResetEditors();history.Clear();writer.ResetFiles();
-        board=false;onlyClashes=false;selected=KeyCode.None;keyPage=0;
+        board=false;
         candidates.Clear();candidates.Add(("Redux Control Center",Plugin.ToggleRow));
         var hotSeen=new HashSet<(string,ConfigDefinition)>();
         pending=null;
@@ -158,6 +162,8 @@ public sealed partial class Window:MonoBehaviour
             foreach(var r in group.Rows)
                 r.SearchText=string.Join(" ",group.Mod,group.Owner,group.Title,r.Section,r.Label,r.Entry.Definition.Key,r.Entry.Description.Description,hints.GetValueOrDefault(group.Id+"|"+r.Section+"|"+r.Entry.Definition.Key,""));
         filter.Refresh(versions);
+        filter.Restore(owner,search);
+        query=filter.Query;
         try{File.WriteAllLines(Path.Combine(Paths.ConfigPath,"ReduxInventory.txt"),inventory);}
         catch(Exception e){Plugin.Logger.LogWarning(e.Message);}
         (index,page)=last.Restore(groups.Select(g=>(g.Id,g.Rows[0].Section,g.Rows.Count)).ToList());
@@ -194,10 +200,28 @@ public sealed partial class Window:MonoBehaviour
         }
         Shield();
         KeyboardGuard.Open();
+        if(resumeKeys){
+            ReadKeys();board=true;
+        }else if(resumeOptions){
+            OpenOptions(category);
+            optionPage=resumePage;
+            if(reopenLut && category==3){
+                try{
+                    var lut=gameRows.Find(r=>r.Title=="Color correction");
+                    if(lut!=null)BeginEdit(lut.Editor(categories[3]),false);
+                }catch(Exception e){notice=e.Message;}
+            }
+        }
     }
+    // Keep only navigation state. Recreate bindings and re-read live values on every open.
+    bool resumeOptions,resumeKeys,reopenLut;
+    int resumePage;
     [HideFromIl2Cpp]
     void Close(){
         if(!opened)return;
+        resumeOptions=gamePage;resumeKeys=board;
+        resumePage=optionPage;
+        reopenLut=gamePage && category==3 && editing?.Label=="Color correction";
         opened=false;
         KeyboardGuard.Close();
         try{Remember();}catch(Exception e){Plugin.Logger.LogWarning(e.Message);}

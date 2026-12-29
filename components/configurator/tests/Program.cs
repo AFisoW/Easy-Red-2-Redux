@@ -658,6 +658,45 @@ pick.All.Add(new Group("planes","Planes","Flight",new(),"vr","Vehicle Realism"))
 pick.All.Add(new Group("tanks","Tanks","Engine",new(),"vr","Vehicle Realism"));
 pick.Refresh(new Dictionary<string,string>{{"vr","1.9.26"}});
 pick.Select(0);Check(pick.Label=="Vehicle Realism (v1.9.26)" && pick.Visible.Count==2,"versioned owner");
+pick.All.Insert(0,new Group("aaa","AAA","Other",new(),"aa","AAA"));
+pick.Refresh();pick.Restore("vr","");
+Check(pick.Selected==1 && pick.Visible.Count==2,"restore owner after reorder");
+pick.Restore("vr","engine");Check(pick.Query=="engine" && pick.Selected==1,"restore query");
+pick.Restore("gone","engine");Check(pick.Selected==-1 && pick.Query=="" && pick.Visible.Count==3,"fallback after mod removal");
+{
+    float x=5.00791f;
+    var native=GameRange.Native(.1f,20,false,"5");
+    var editor=native.Row("Aim",()=>x,v=>x=v).Editor("Game menu");
+    Check(EditLogic.Slider(editor),"sensitivity slider available");
+    editor.GameWrite(editor.Current);Check(x==5.00791f,"sensitivity retains precision");
+    editor.GameWrite(6.5f);Check(x==6.5f,"sensitivity accepts input");
+    var fov=GameRange.Native(30,65,true,"65");
+    Check(fov.Contains(65) && !fov.Contains(64.5f) && !fov.Contains(66),"FOV uses actual steps");
+    Check(GameRange.Native(0,100,true,"100%").Scale==1,"native percent not rescaled twice");
+    Check(GameRange.Native(0,1,false,"100%").Scale==100,"normalized native percentage");
+}
+Check(GameOption.NativeTitle("Render Distance\n<color=#ff9b30>High Render Distance!</color>")==("Render Distance","High Render Distance!"),"split render warning");
+Check(GameOption.NativeTitle("LOD Distance\r\n<color=#FF9B30>Performance warning!</color>")==("LOD Distance","Performance warning!"),"split LOD warning");
+Check(GameOption.NativeTitle("LOD Distance")==("LOD Distance",null),"inactive warning removed");
+Check(GameOption.NativeTitle("<color=#ffffff>Normal</color>")==("Normal",null),"uncolored title");
+{
+    string path=Path.GetTempFileName();
+    try{
+        var known=new Dictionary<string,GameRange>{{"fieldOfView",new(38,65,1,true)},{"analogSensibilityMultiplier",new(1,20,1,false)}};
+        RangeCache.Save(path,"build-a",known);
+        var loaded=RangeCache.Load(path,"build-a");
+        Check(loaded.Count==2 && loaded["fieldOfView"]==known["fieldOfView"] && loaded["analogSensibilityMultiplier"]==known["analogSensibilityMultiplier"],"restart with same build");
+        Check(RangeCache.Load(path,"build-b").Count==0,"build change invalidates cache");
+        Check(RangeCache.Load(path,"").Count==0,"no build identity");
+        known["fieldOfView"]=new GameRange(65,38,1,true);
+        RangeCache.Save(path,"build-a",known);
+        Check(RangeCache.Load(path,"build-a").Count==0,"bad range discarded");
+        File.WriteAllText(path,"build-a\n{");
+        Check(RangeCache.Load(path,"build-a").Count==0,"broken cache ignored");
+        Check(GameOption.ExtraTab("Render Distance")==1 && GameOption.ExtraTab("AUTO LEAN")==0,"native controls routed");
+        Check(GameOption.ExtraTab("Microphone")==-1 && GameOption.ExtraTab("Color Correction")==-1,"no duplicate general controls");
+    }finally{File.Delete(path);}
+}
 namespace ER2VehicleRealism{
  internal static class ConfigWatch{
   class Watched{internal ConfigFile file;}

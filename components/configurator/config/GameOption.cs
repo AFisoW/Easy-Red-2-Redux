@@ -3,6 +3,29 @@ namespace Redux.Settings;
 internal sealed record GameOption(string Title,bool Binary,Func<string> Read,Action<int> Change)
 {
     internal Func<string,Setting> Editor {get;init;}
+    // Only supplement the direct rows with controls whose category is known.
+    internal static int ExtraTab(string name)=>name.Trim().ToLowerInvariant() switch{
+        "violence settings" or "invert y-axis" or "invert y-axis (tanks)" or "invert y-axis (planes)"
+        or "third-person movement style" or "iron sight size" or "mini map style" or "lean controls"
+        or "auto lean" or "objective ui" or "plane controls type"=>0,
+        "render distance" or "lod distance" or "grass density" or "shadow distance" or "ambient occlusion"
+        or "animation quality" or "environments, textures and shadows" or "brightness" or "render scale"
+        or "increase max render scale (impacts performance)" or "object despawn time" or "corpse number limit"
+        or "blur gun sights" or "cap framerate"=>1,
+        _=>-1
+    };
+    internal string Warning {get;init;}
+    // Keep rich text disabled for the rest of the window, including user content.
+    internal static (string Title,string Warning) NativeTitle(string raw){
+        const string tag="<color=#ff9b30>";
+        int i=raw.IndexOf(tag,StringComparison.OrdinalIgnoreCase);
+        if(i<=0)return (Plain(raw),null);
+        var title=Plain(raw[..i]);
+        var warning=Plain(raw[i..]);
+        return title.Length==0?(warning,null):(title,warning);
+        static string Plain(string text)=>System.Text.RegularExpressions.Regex.Replace(
+            text,@"</?color(?:=[^<>]*)?>","",System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim();
+    }
     // Keep indexes local to the exact list that the player opened. Some LUT packs
     // have identical visible captions but different underlying game entries.
     internal static GameOption NativeList(string title,Func<string[]> names,Func<int> selected,Action<int> set){
@@ -178,6 +201,10 @@ internal sealed record GameOption(string Title,bool Binary,Func<string> Read,Act
 }
 
 internal readonly record struct GameRange(float Low,float High,float Scale,bool Whole){
+    internal static GameRange Native(float min,float max,bool whole,string caption){
+        bool percent=caption?.TrimEnd().EndsWith("%")==true && min==0 && max==1 && !whole;
+        return new GameRange(min,max,percent?100:1,whole);
+    }
     internal bool Valid=>float.IsFinite(Low) && float.IsFinite(High) && float.IsFinite(Scale) &&
         High>Low && Scale>0 && float.IsFinite(High*Scale) && float.IsFinite(Low*Scale) &&
         (!Whole || (Low==MathF.Round(Low) && High==MathF.Round(High)));
@@ -186,7 +213,7 @@ internal readonly record struct GameRange(float Low,float High,float Scale,bool 
         var r=this;
         Setting Edit(string section){
             var old=read();
-            if(!r.Contains(old))throw new InvalidOperationException("Reopen Game menu.");
+            if(!r.Contains(old))throw new InvalidOperationException("Reopen General.");
             var shown=MathF.Round(old*r.Scale,4);
             object Get(){
                 if(read()!=old)throw new InvalidOperationException("Value changed. Reopen this editor.");

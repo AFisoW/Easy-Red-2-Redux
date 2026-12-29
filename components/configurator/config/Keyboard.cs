@@ -77,7 +77,8 @@ public sealed partial class Window {
     bool de=Plugin.Layout.Value!="QWERTY";
     Box(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.018f,.024f,.65f));
     Box(R(0,0,1400,858),Ink);Box(R(0,0,1400,3),Gold);
-    Text(R(22,12,400,35),"GobbyLab   /   Hotkeys",24,White,true);
+    Text(R(22,12,295,35),"GobbyLab   /   Hotkeys",24,White,true);
+    Text(R(318,12,105,35),Plugin.Badge,18,Gold,true);
     Text(R(22,51,275,26),bindings.Count+" BINDINGS     /     "+byCode.Count+" KEYS",13,Muted,true);
     if(Button(502,19,152,36,"Mod settings")){board=false;return;}
     if(Button(682,19,102,36,"QWERTZ",de)||Button(788,19,102,36,"QWERTY",!de)){

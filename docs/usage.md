@@ -12,13 +12,19 @@ LIVE settings apply immediately or on the next relevant action. AUTO RELOAD depe
 
 ## Game Settings
 
-Press F11, choose **Game Settings** beside Hotkeys and select Gameplay, Graphics or Sound on the left. The right pane reads the current game profile. Click a percentage to type or drag the slider. Apply or Enter saves it, Esc or Cancel discards it. The plus and minus buttons save immediately. Change a value back manually to revert it. Mod undo and mod defaults do not apply here.
+Press **F11 → Game Settings**. Select **Gameplay**, **Graphics**, **Sound** or **General**. General includes language, microphone, fullscreen, sensitivity, vertical field of view, color correction and sensitive content. ER2 supplies the current values. Opening this screen applies no presets.
 
-**Game menu** provides language, microphone, fullscreen, color correction and sensitive content controls. Choices depend on the active game profile, installed filters and available devices. Sensitivity and vertical FOV are shown as raw read-only values until the original game creates the corresponding sliders and their bounds can be verified. Open the original Settings once per session, then return to the main menu and reopen F11. Unresolved controls remain available through the game.
+Click a value to type or drag the slider. **Apply** or **Enter** saves the change. **Esc** or **Cancel** discards the edit. The + and − buttons save immediately. To revert a game setting, change it back manually. Mod undo and mod defaults apply only to mods.
+
+**Returning to your last view.** During the same session, F11 remembers the mod filter, search, section and page, hotkey selection or game settings category. Closing discards unsaved edits. The color correction list opens on the page containing the active filter.
+
+**If a value says raw**, open the matching tab in ER2’s original options once, then return to F11. Use Settings for sensitivity and vertical FOV, Gameplay for vehicle camera distance and Graphics for furniture density and gun position. Unverified ranges stay read-only.
+
+Control Center stores verified limits, scale and step information in `BepInEx/config/ReduxSliderRanges.txt`. It reads player values from ER2. A different game build or interop module invalidates the cache. Without a usable build ID or writable cache, ranges can still be learned for the session. To reset the cache, close ER2 and rename the file.
+
+**Additional controls.** Open an original Gameplay or Graphics tab and press F11 while it is active. Recognized controls appear at the end of the matching category. These extra rows use English labels and require the original tab to stay active. Other languages may show fewer rows. Use the original menu for presets, special actions and any missing controls. The dedicated Hotkeys page handles keyboard bindings.
 
 **Color correction** uses the game’s list of loaded LUTs, including installed Workshop filters. Search by name, select a row and click **Apply**. Numbers indicate positions in the current list and can change when packs load. To return to your previous filter, select it again and apply. If the game list is unavailable, the fallback uses full filter names and combines identical keys. If your current filter is missing, let Workshop content finish loading, then reopen the list. No filter packs are bundled or downloaded.
-
-**Game menu** always starts on the player profile, even during a mission. Click Color correction to open the searchable list. When the original settings are already open, **Mirror controls** shows supported active sliders, toggles and drop-downs from the original settings screen. Select **< General** to return. Empty panels fall back to the profile. **Return to pause** leaves a mission paused. Only **Use original menu** opens that screen from the main menu. If unavailable, open Settings in the game first and then press F11. The original menu handles presets, device selection, special actions and saving for these native controls. Use the original menu if a row is missing or looks wrong.
 
 ## Redux Combat Feed
 
