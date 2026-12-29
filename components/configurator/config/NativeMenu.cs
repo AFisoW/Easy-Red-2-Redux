@@ -10,34 +10,43 @@ public sealed partial class Window
     IntPtr nativeRoot;
     float nextScan;
     [HideFromIl2Cpp] void ClearNative(){nativeTab=nativeCount=-1;nativeRoot=IntPtr.Zero;nextScan=0;}
-    [HideFromIl2Cpp] void OpenNative(){
-        ClearNative();
-        try{
+    [HideFromIl2Cpp] void UseOriginalMenu(bool active){
+        if(!active){
             var menu=MainMenu.instance;
-            if((SettingsGUI_V2.instance==null || !SettingsGUI_V2.instance.isActiveAndEnabled) && fromMenu && menu!=null &&
-                menu.settings_tab!=null && menu.currentTab==menu.mainMenu_tab)
-                menu.OpenTab(menu.settings_tab);
-        }catch(Exception e){notice=e.Message;}
+            if(!fromMenu || menu==null || menu.settings_tab==null || menu.currentTab!=menu.mainMenu_tab){
+                notice="Open Settings from the main menu to access additional controls.";
+                return;
+            }
+            menu.OpenTab(menu.settings_tab);
+        }
+        // Keep the game paused when handing input back to an existing settings screen.
+        requestedPause=false;
+        Close();
     }
     // Read only active controls. No synthetic click on reset, preset, input or device buttons.
     [HideFromIl2Cpp] void NativeHeader(){
         try{
             var ui=SettingsGUI_V2.instance;
-            if(ui==null || !ui.isActiveAndEnabled || ui.contentPage==null){
+            bool active=ui!=null && ui.isActiveAndEnabled && ui.contentPage!=null;
+            if(Button(680+extra,144,225,34,"Use original menu")){UseOriginalMenu(active);return;}
+            if(!active){
                 gameRows.Clear();ClearNative();
-                Text(R(245+extra,142,660,44),"Open Settings in Easy Red 2, then press "+Plugin.Key.Value+" and choose Game menu.",15,Muted);
+                Text(R(245+extra,144,425,34),"Easy Red 2 settings",16,Gold,true);
+                Text(R(245+extra,213,650,38),"Gameplay, Graphics and Sound are available on the left.",16,White,true);
+                Text(R(245+extra,260,650,32),"For more options, choose Use original menu from the main menu.",15,Muted);
+                Text(R(245+extra,294,650,32),"To mirror its controls here, press "+Plugin.Key.Value+" while the original settings are open.",15,Muted);
                 return;
             }
             if(Button(245+extra,144,78,34,"< Tab")){ui.SettingsTabLeft();ClearNative();gameRows.Clear();return;}
             if(Button(328+extra,144,78,34,"Tab >")){ui.SettingsTabRight();ClearNative();gameRows.Clear();return;}
             Text(R(418+extra,144,253,34),ui.title?.text??"Settings",16,Gold,true);
-            if(Button(680+extra,144,225,34,"Use original menu")){requestedPause=false;Close();return;}
+
             int tab=SettingsGUI_V2.currentOpenedMenu;
             var root=ui.contentPage;
             if(tab!=nativeTab || root.Pointer!=nativeRoot || root.childCount!=nativeCount){
                 if(tab!=nativeTab)optionPage=0;
                 nativeRoot=root.Pointer;nativeTab=tab;nativeCount=root.childCount;
-                nextScan=Time.unscaledTime+.25f;gameRows.Clear();
+                nextScan=0;gameRows.Clear();
                 notice="Reading active controls...";
             }
             if(Time.unscaledTime<nextScan)return;
@@ -76,7 +85,14 @@ public sealed partial class Window
                         if(!float.IsFinite(step)||step<=0)return;
                         slider.value=Mathf.Clamp(slider.value+dir*step,slider.minValue,slider.maxValue);
                     }
-                    gameRows.Add(new GameOption(title,false,Read,Change));
+                    var row=new GameOption(title,false,Read,Change);
+                    // Only convert a native percent when its live bounds and label agree.
+                    if(slider.minValue==0 && slider.maxValue==1 && !slider.wholeNumbers && Read().TrimEnd().EndsWith("%")){
+                        float Get(){Check(slider);return slider.value;}
+                        void Set(float value){Check(slider);slider.value=value;}
+                        row=row with {Editor=section=>GameOption.PercentageField(title,section,Get,Set)};
+                    }
+                    gameRows.Add(row);
                 }else if(drops.Length==1){
                     var list=drops[0];if(!Ready(list) || list.options.Count<1)continue;
                     string Read(){Check(list);return list.options[list.value].text;}

@@ -7,6 +7,30 @@ using Redux.Settings;
 using BepInEx.Configuration;
 void Check(bool test,string name){if(!test)throw new Exception(name);Console.WriteLine("PASS "+name);}
 {
+    int saves=0;
+    float live=.142036f;
+    var row=GameOption.Percent("Shake",()=>live,v=>live=v,()=>true,()=>saves++);
+    var field=row.Editor("Gameplay");
+    Check(EditLogic.Slider(field) && field.Min==0 && field.Max==100,"game percent uses full editor slider");
+    GameOption.SavePercentage(field,EditLogic.Format(field.Current));
+    Check(saves==0 && live==.142036f,"apply unchanged rounded value keeps full precision");
+    foreach(var raw in new[]{"-1","100.5","NaN","Infinity","", "1.2.3","%%"}){
+        try{GameOption.SavePercentage(field,raw);throw new Exception("accepted "+raw);}catch(FormatException){}
+        Check(saves==0 && live==.142036f,"invalid input rejected "+raw);
+    }
+    GameOption.SavePercentage(field,"15,2 %");
+    Check(saves==1 && Math.Abs(live-.152f)<.00001f,"decimal comma with percent suffix");
+    try{GameOption.SavePercentage(field,"55");throw new Exception("stale edit accepted");}catch(InvalidOperationException){}
+    Check(saves==1,"concurrent changes preserved");
+    foreach(var raw in new[]{"0","100","17.25"}){
+        GameOption.SavePercentage(row.Editor("Sound"),raw);
+        Check(live==float.Parse(raw,EditLogic.Inv)/100,"typed "+raw);
+    }
+    var failing=GameOption.Percent("Fail",()=>live,v=>live=v,()=>true,()=>throw new IOException());
+    try{GameOption.SavePercentage(failing.Editor("Sound"),"50");}catch(IOException){}
+    Check(live==.1725f,"restored after percent save failure");
+}
+{
     int writes=0,saves=0;
     float value=.152f;
     bool valid=true;

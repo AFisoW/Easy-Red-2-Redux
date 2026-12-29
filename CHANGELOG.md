@@ -13,7 +13,8 @@ Older downloads and updater versions use the name Redux Configurator for Redux C
 ## Redux Control Center 0.7.0
 
 - Added **Game Settings** next to Hotkeys. Gameplay, Graphics and Sound use the current game profile. Opening the page does not apply a preset.
-- Added a view of supported controls in the active game menu. Special actions remain in the original UI.
+- Click percentages to type or drag a slider. Apply or Enter saves, Esc cancels. Both footer buttons stay visible above hover help.
+- Added a view of supported controls in the active game menu. Only **Use original menu** opens it. Special actions remain in the original UI.
 - Updated the Combat Feed profile while preserving its limits.
 
 ## Redux Control Center 0.6.12

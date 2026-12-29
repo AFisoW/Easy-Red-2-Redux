@@ -19,7 +19,7 @@ public sealed partial class Window
     {
         gamePage=true;searchFocus=false;hovered=null;category=tab;optionPage=0;
         gameRows.Clear();notice="";
-        if(tab==3){OpenNative();return;}
+        if(tab==3){ClearNative();return;}
         try{
             if(!SavableData.IsDataLoaded())throw new InvalidOperationException("Waiting for game settings.");
             var settings=SavableData.Settings;
@@ -113,7 +113,13 @@ public sealed partial class Window
                 if(row.Binary){
                     if(Button(585+extra,y+5,307,36,value,value=="ON"))direction=1;
                 }else{
-                    Text(R(631+extra,y,210,46),value,15,Gold,true,true);
+                    if(row.Editor!=null){
+                        if(Button(631+extra,y+5,213,36,value,true)){
+                            var field=row.Editor(categories[category]);
+                            BeginEdit(field,false);
+                            return;
+                        }
+                    }else Text(R(631+extra,y,210,46),value,15,Gold,true,true);
                     if(Button(584+extra,y+5,44,36,"-"))direction=-1;
                     if(Button(848+extra,y+5,44,36,"+"))direction=1;
                 }

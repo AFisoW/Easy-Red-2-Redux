@@ -42,7 +42,7 @@ public sealed partial class Window
     }
     [HideFromIl2Cpp] void BeginEdit(Setting row,bool listOnly){
         Dismiss();searchFocus=false;hovered=null;
-        editing=row;original=draft=row.Current;
+        original=draft=row.Current;editing=row;
         capturing=row.Type=="key" && !listOnly;
         if(row.Type=="key")options=keys;
         else if(row.Choices!=null)options=row.Choices;
@@ -54,6 +54,11 @@ public sealed partial class Window
     [HideFromIl2Cpp] void SaveDraft(){
         try{
             if(capturing){failure="Press a key or choose one from the list.";return;}
+            if(gamePage){
+                GameOption.SavePercentage(editing,buffer);
+                notice="Confirmed  /  "+editing.Label;
+                Dismiss();return;
+            }
             if(!Equals(original,editing.Current))throw new InvalidOperationException("The mod changed this value. Cancel and reopen the editor.");
             var value=options==null?EditLogic.Parse(editing,buffer):draft;
             if(editing==Plugin.ToggleRow && value is KeyCode key && (key==KeyCode.None||key==KeyCode.Escape||key>=KeyCode.Mouse0))
@@ -93,7 +98,10 @@ public sealed partial class Window
             PickKey(k,e);if(board&&failure.Length==0)SaveDraft();return;
         }
         if(blockedFrame==Time.frameCount && editing?.Type=="key")return;
-        if(gamePage){if(k==KeyCode.Escape)EndOptions();return;}
+        if(gamePage){
+            if(k==KeyCode.Escape){if(editing!=null)Dismiss();else EndOptions();return;}
+            if(editing==null || (e.control && k==KeyCode.Z))return;
+        }
         if(k==KeyCode.Escape){
             if(editing!=null)Dismiss();
             else if(pending!=null)pending=null;
@@ -162,7 +170,9 @@ public sealed partial class Window
         else if(history.Count==0)Text(R(790+extra,44,116,32),"Undo",14,Muted,false,true);
     }
     [HideFromIl2Cpp] void SlideAt(float x){
-        buffer=EditLogic.Slide(editing,(mouse.x-x0-(x+36)*scale)/(588*scale));
+        var fraction=(mouse.x-x0-(x+36)*scale)/(588*scale);
+        buffer=gamePage?Math.Round(Math.Clamp(fraction,0,1)*100,2).ToString("0.##",EditLogic.Inv)
+            :EditLogic.Slide(editing,fraction);
         caret=buffer.Length;selectAll=false;failure="";
     }
     [HideFromIl2Cpp] void DrawEditor(Event e){
@@ -182,10 +192,10 @@ public sealed partial class Window
         }
         Box(R(0,0,932+extra,772),new Color(0,0,0,.78f));
         Box(R(x,86,660,600),Rail);Box(R(x,86,660,3),Gold);
-        Text(R(x+24,100,612,27),(board?editorMod:groups[index].Mod)+"  /  "+editing.Section,14,Muted);
+        Text(R(x+24,100,612,27),(gamePage?"Game Settings":board?editorMod:groups[index].Mod)+"  /  "+editing.Section,14,Muted);
         Text(R(x+24,132,612,34),editing.Label,20,White,true);
         if(click && capturing)capturing=false;
-        if(history.Count>0 && Button(x+170,625,138,39,"Undo last")){Undo();return;}
+        if(!gamePage && history.Count>0 && Button(x+170,625,138,39,"Undo last")){Undo();return;}
         if(Button(x+24,625,132,39,"Cancel")){Dismiss();return;}
         if(Button(x+460,625,176,39,"Apply",true)){SaveDraft();return;}
         if(options==null){
@@ -198,7 +208,7 @@ public sealed partial class Window
                 if(dragging && (e.type==EventType.MouseDrag || e.type==EventType.MouseUp)){
                     SlideAt(x);if(e.type==EventType.MouseUp)dragging=false;
                 }
-                double.TryParse(buffer.Replace(',','.'),System.Globalization.NumberStyles.Float,EditLogic.Inv,out var num);
+                double.TryParse((gamePage?buffer.Trim().TrimEnd('%'):buffer).Replace(',','.'),System.Globalization.NumberStyles.Float,EditLogic.Inv,out var num);
                 float t=double.IsFinite(num)?(float)Math.Clamp((num-editing.Min)/(editing.Max-editing.Min),0,1):0;
                 Box(R(x+36,312,588,6),Tile);Box(R(x+36,312,588*t,6),Green);
                 Box(R(x+29+588*t,302,14,26),Gold);

@@ -12,9 +12,9 @@ LIVE settings apply immediately or on the next relevant action. AUTO RELOAD depe
 
 ## Game Settings
 
-Press F11, choose **Game Settings** beside Hotkeys and select Gameplay, Graphics or Sound on the left. The right pane reads the current game profile. Direct changes save immediately. Change a value back manually to revert it. Mod undo and mod defaults do not apply here.
+Press F11, choose **Game Settings** beside Hotkeys and select Gameplay, Graphics or Sound on the left. The right pane reads the current game profile. Click a percentage to type or drag the slider. Apply or Enter saves it, Esc or Cancel discards it. The plus and minus buttons save immediately. Change a value back manually to revert it. Mod undo and mod defaults do not apply here.
 
-**Game menu** mirrors supported active sliders, toggles and drop-downs from the original settings screen. From the main menu it can open that screen. If unavailable, open Settings in the game first and then press F11. The original menu handles presets, device selection, special actions and saving for these native controls. Use the original menu if a row is missing or looks wrong.
+**Game menu** mirrors supported active sliders, toggles and drop-downs from the original settings screen. Only **Use original menu** opens that screen from the main menu. If unavailable, open Settings in the game first and then press F11. The original menu handles presets, device selection, special actions and saving for these native controls. Use the original menu if a row is missing or looks wrong.
 
 ## Redux Combat Feed
 
