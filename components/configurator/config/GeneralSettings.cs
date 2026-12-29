@@ -100,19 +100,30 @@ public sealed partial class Window
             _=>{Require();SettingsGUI_V2.ChangeEnabledFullscreen(!Screen.fullScreen);}));
         Number("Field of view (vertical)","fieldOfView",()=>s.fieldOfView,v=>s.fieldOfView=(int)v);
         string[] Filters(){
+            Require();
             var entries=ResourcesManager.instance?.LUTs;
-            var names=new List<string>();
-            if(entries!=null)foreach(var entry in entries)if(entry!=null)names.Add(entry.filterName);
-            return names.ToArray();
+            if(entries==null)return Array.Empty<string>();
+            var names=new string[entries.Length];
+            for(int i=0;i<names.Length;i++)names[i]=entries[i]?.filterName;
+            return names;
         }
-        Choice("Color correction",()=>g.LUT_name,Filters,name=>{
-            Require();var before=g.LUT_name;
+        string SelectedLut(){Require();return g.LUT_name;}
+        gameRows.Add(GameOption.LutPicker(SelectedLut,Filters,name=>{
+            var before=SelectedLut();
             try{
-                g.ApplyLUT(name,true);Require();
-                if(g.LUT_name!=name)throw new InvalidOperationException("Use the original menu for this filter.");
+                g.ApplyLUT(name,true);
+                if(SelectedLut()!=name)throw new InvalidOperationException("Game did not confirm the LUT. Check the original menu.");
                 save();
-            }catch{if(current())g.ApplyLUT(before,true);throw;}
-        });
+                Plugin.Logger.LogInfo("LUT applied and saved.");
+            }catch(Exception e){
+                Plugin.Logger.LogWarning("LUT apply failed: "+e.Message);
+                if(current()){
+                    g.ApplyLUT(before,true);
+                    if(SelectedLut()!=before)throw new InvalidOperationException("Check color correction in the original menu. Restore unconfirmed.");
+                }
+                throw;
+            }
+        },message=>Plugin.Logger.LogInfo(message)));
         gameRows.Add(GameOption.Switch("Enable sensitive content",()=>s.disable_censorship,v=>s.disable_censorship=v,current,save));
         notice=gameRows.Any(row=>row.Change==null && row.Editor==null)
             ?"Raw values are read-only. Open the original Settings once, then return here to load available slider ranges."

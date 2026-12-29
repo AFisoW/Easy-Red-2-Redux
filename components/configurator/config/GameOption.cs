@@ -29,6 +29,43 @@ internal sealed record GameOption(string Title,bool Binary,Func<string> Read,Act
             throw new FormatException("Enter a percentage from 0 to 100.");
         field.GameWrite(percent);
     }
+    // Unlike a device index, a LUT is addressed by its complete stored key.
+    // A bad entry should never prevent another unique key from being used.
+    internal static GameOption LutPicker(Func<string> read,Func<string[]> list,Action<string> apply,Action<string> log){
+        const string title="Color correction";
+        string[] Available(string initial){
+            var all=list()??Array.Empty<string>();
+            var counts=new System.Collections.Generic.Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
+            int empty=0;
+            foreach(var item in all){
+                if(string.IsNullOrWhiteSpace(item)){empty++;continue;}
+                counts.TryGetValue(item,out int count);
+                counts[item]=count+1;
+            }
+            var valid=Array.FindAll(all,x=>!string.IsNullOrWhiteSpace(x) && counts[x]==1);
+            log($"LUT catalog total={all.Length} blank={empty} ambiguous={all.Length-empty-valid.Length} usable={valid.Length} currentExact={Array.IndexOf(valid,initial)>=0}");
+            return valid;
+        }
+        Setting Edit(string section){
+            string initial=read();
+            var keys=Available(initial);
+            if(keys.Length==0)throw new InvalidOperationException("No uniquely named LUTs loaded. Check the original menu and log.");
+            if(keys.Length==1 && keys[0]==initial)throw new InvalidOperationException("Only the current LUT is available. Check the original menu.");
+            bool listed=Array.IndexOf(keys,initial)>=0;
+            string current=listed?initial:"[Current] "+(string.IsNullOrWhiteSpace(initial)?"Game default":initial);
+            while(!listed && Array.IndexOf(keys,current)>=0)current="[Current] "+current;
+            return new Setting{Type="choice",Label=title,Section=section,Choices=keys,GameRead=()=>current,
+                GameWrite=value=>{
+                    if(read()!=initial)throw new InvalidOperationException("Current LUT changed. Reopen the list.");
+                    if(value is not string key)throw new FormatException("Select a filter.");
+                    if(key==current)return;
+                    if(Array.IndexOf(keys,key)<0 || Array.IndexOf(Available(initial),key)<0)
+                        throw new InvalidOperationException("LUT unavailable or ambiguous. Reopen the list.");
+                    apply(key);
+                }};
+        }
+        return new GameOption(title,false,()=>{var name=read();return string.IsNullOrWhiteSpace(name)?"Game default":name;},null){Editor=Edit};
+    }
     internal static GameOption Picker(string title,Func<string> read,Func<string[]> options,Action<string> set){
         Setting Edit(string section){
             string initial=read();

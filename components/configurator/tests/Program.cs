@@ -7,6 +7,40 @@ using Redux.Settings;
 using BepInEx.Configuration;
 void Check(bool test,string name){if(!test)throw new Exception(name);Console.WriteLine("PASS "+name);}
 {
+    const string pacific="cinematic luts_➤Pacific 2";
+    string current=pacific;
+    string[] entries={null,"",pacific,"Common","Common","B_➤Pacific 2","Normal","  "};
+    int writes=0;
+    var row=GameOption.LutPicker(()=>current,()=>entries,x=>{current=x;writes++;},_=>{});
+    var field=row.Editor("Game menu");
+    Check(field.Choices.SequenceEqual(new[]{pacific,"B_➤Pacific 2","Normal"}),"LUT filters isolated invalid entries");
+    Check((string)field.Current==pacific && writes==0,"LUT full external key retained");
+    field.GameWrite(field.Current);
+    Check(writes==0,"LUT confirm untouched");
+    field.GameWrite("B_➤Pacific 2");
+    Check(current=="B_➤Pacific 2" && writes==1,"LUT matching suffix keeps package identity");
+    try{field.GameWrite("Normal");throw new Exception("stale LUT accepted");}catch(InvalidOperationException){}
+    Check(writes==1,"LUT concurrent change refused");
+    current="unknown";
+    field=row.Editor("Game menu");
+    field.GameWrite(field.Current);
+    Check(writes==1 && current=="unknown","LUT unlisted current retained until deliberate choice");
+    entries=new[]{"Normal","normal"};
+    try{field.GameWrite("Normal");throw new Exception("ambiguous LUT accepted");}catch(InvalidOperationException){}
+    Check(writes==1,"LUT ambiguous after open blocked");
+    entries=new[]{pacific};
+    try{field.GameWrite("Normal");throw new Exception("missing LUT accepted");}catch(InvalidOperationException){}
+    Check(writes==1,"removed LUT blocked");
+    field.GameWrite(pacific);
+    Check(current==pacific && writes==2,"return to unique installed LUT");
+    current=null;
+    field=row.Editor("Game menu");field.GameWrite(field.Current);
+    Check(writes==2 && current==null,"empty default never written");
+    entries=Array.Empty<string>();
+    try{row.Editor("Game menu");throw new Exception("empty list accepted");}catch(InvalidOperationException){}
+    Check(writes==2,"empty LUT list safe");
+}
+{
     string item="Mic A";
     string[] list={"Mic A","Mic B"};
     int writes=0;

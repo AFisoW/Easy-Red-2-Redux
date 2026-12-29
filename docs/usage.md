@@ -16,6 +16,8 @@ Press F11, choose **Game Settings** beside Hotkeys and select Gameplay, Graphics
 
 **Game menu** provides language, microphone, fullscreen, color correction and sensitive content controls. Choices depend on the active game profile, installed filters and available devices. Sensitivity and vertical FOV are shown as raw read-only values until the original game creates the corresponding sliders and their bounds can be verified. Open the original Settings once per session, then return to the main menu and reopen F11. Unresolved controls remain available through the game.
 
+Color correction lists uniquely named filters. Keep the complete filter name when comparing packs. An unlisted current value is preserved until you explicitly apply another selection. If your current filter is missing from the list, check the original menu before switching.
+
 When the original settings are already open, **Game menu** mirrors supported active sliders, toggles and drop-downs from the original settings screen. Only **Use original menu** opens that screen from the main menu. If unavailable, open Settings in the game first and then press F11. The original menu handles presets, device selection, special actions and saving for these native controls. Use the original menu if a row is missing or looks wrong.
 
 ## Redux Combat Feed
