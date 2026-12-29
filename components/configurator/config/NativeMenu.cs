@@ -24,17 +24,18 @@ public sealed partial class Window
         Close();
     }
     // Read only active controls. No synthetic click on reset, preset, input or device buttons.
+    [HideFromIl2Cpp] bool NativeActive(){
+        var ui=SettingsGUI_V2.instance;
+        return ui!=null && ui.isActiveAndEnabled && ui.contentPage!=null;
+    }
     [HideFromIl2Cpp] void NativeHeader(){
         try{
             var ui=SettingsGUI_V2.instance;
             bool active=ui!=null && ui.isActiveAndEnabled && ui.contentPage!=null;
             if(Button(680+extra,144,225,34,"Use original menu")){UseOriginalMenu(active);return;}
             if(!active){
-                gameRows.Clear();ClearNative();
+                if(nativeTab>=0)OpenOptions(3);
                 Text(R(245+extra,144,425,34),"Easy Red 2 settings",16,Gold,true);
-                Text(R(245+extra,213,650,38),"Gameplay, Graphics and Sound are available on the left.",16,White,true);
-                Text(R(245+extra,260,650,32),"For more options, choose Use original menu from the main menu.",15,Muted);
-                Text(R(245+extra,294,650,32),"To mirror its controls here, press "+Plugin.Key.Value+" while the original settings are open.",15,Muted);
                 return;
             }
             if(Button(245+extra,144,78,34,"< Tab")){ui.SettingsTabLeft();ClearNative();gameRows.Clear();return;}

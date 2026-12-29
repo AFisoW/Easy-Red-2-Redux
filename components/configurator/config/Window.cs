@@ -31,6 +31,7 @@ public sealed class Plugin:BasePlugin
         var location=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
         Manifest=Path.Combine(string.IsNullOrEmpty(location)?Path.Combine(Paths.PluginPath,"ER2_ReduxModConfigurator"):location,"ReduxManifest.txt");
         KeyboardGuard.Install();
+        SliderLimits.Install();
         AddComponent<Window>();
         Logger.LogInfo("Redux Control Center ready. Hotkey "+Key.Value);
     }

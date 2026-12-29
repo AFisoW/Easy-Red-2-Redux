@@ -55,7 +55,13 @@ public sealed partial class Window
         try{
             if(capturing){failure="Press a key or choose one from the list.";return;}
             if(gamePage){
-                GameOption.SavePercentage(editing,buffer);
+                if(editing.Choices!=null)editing.GameWrite(draft);
+                else if(editing.GameId=="percent")GameOption.SavePercentage(editing,buffer);
+                else{
+                    if(!float.TryParse(buffer.Trim().Replace(',','.'),System.Globalization.NumberStyles.Float,EditLogic.Inv,out var amount)
+                       || !float.IsFinite(amount))throw new FormatException("Enter a finite number.");
+                    editing.GameWrite(amount);
+                }
                 notice="Confirmed  /  "+editing.Label;
                 Dismiss();return;
             }
@@ -171,8 +177,11 @@ public sealed partial class Window
     }
     [HideFromIl2Cpp] void SlideAt(float x){
         var fraction=(mouse.x-x0-(x+36)*scale)/(588*scale);
-        buffer=gamePage?Math.Round(Math.Clamp(fraction,0,1)*100,2).ToString("0.##",EditLogic.Inv)
-            :EditLogic.Slide(editing,fraction);
+        if(gamePage){
+            var v=editing.Min+Math.Clamp(fraction,0,1)*(editing.Max-editing.Min);
+            if(editing.Step>0)v=editing.Min+Math.Round((v-editing.Min)/editing.Step)*editing.Step;
+            buffer=Math.Clamp(v,editing.Min,editing.Max).ToString("0.####",EditLogic.Inv);
+        }else buffer=EditLogic.Slide(editing,fraction);
         caret=buffer.Length;selectAll=false;failure="";
     }
     [HideFromIl2Cpp] void DrawEditor(Event e){

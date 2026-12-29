@@ -19,7 +19,7 @@ public sealed partial class Window
     {
         gamePage=true;searchFocus=false;hovered=null;category=tab;optionPage=0;
         gameRows.Clear();notice="";
-        if(tab==3){ClearNative();return;}
+        if(tab==3)ClearNative();
         try{
             if(!SavableData.IsDataLoaded())throw new InvalidOperationException("Waiting for game settings.");
             var settings=SavableData.Settings;
@@ -33,6 +33,10 @@ public sealed partial class Window
                 => gameRows.Add(GameOption.Switch(title,get,set,Current,()=>data.SaveData(false)));
             void Percent(string title,Func<float> get,Action<float> set)
                 => gameRows.Add(GameOption.Percent(title,get,set,Current,()=>data.SaveData(false)));
+            if(tab==3){
+                if(!NativeActive())GeneralRows(s,g,c,Current,()=>data.SaveData(false));
+                return;
+            }
             if(tab==0){
                 ToggleRow("HUD enabled",()=>s.enableGUI,s.SetGUIEnabled);
                 ToggleRow("Show on-screen controls",()=>!s.disableOnScreenControls,s.SetOnScreenControlsEnabled);
@@ -110,7 +114,13 @@ public sealed partial class Window
             try{
                 var value=row.Read();
                 int direction=0;
-                if(row.Binary){
+                if(row.Change==null){
+                    if(row.Editor==null)Text(R(585+extra,y,307,46),value,15,Muted,true,true);
+                    else if(Button(585+extra,y+5,307,36,value,true)){
+                        BeginEdit(row.Editor(categories[category]),false);
+                        return;
+                    }
+                }else if(row.Binary){
                     if(Button(585+extra,y+5,307,36,value,value=="ON"))direction=1;
                 }else{
                     if(row.Editor!=null){

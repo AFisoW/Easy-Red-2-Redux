@@ -7,6 +7,37 @@ using Redux.Settings;
 using BepInEx.Configuration;
 void Check(bool test,string name){if(!test)throw new Exception(name);Console.WriteLine("PASS "+name);}
 {
+    string item="Mic A";
+    string[] list={"Mic A","Mic B"};
+    int writes=0;
+    var row=GameOption.Picker("Test",()=>item,()=>list,x=>{item=x;writes++;});
+    var field=row.Editor("General");
+    Check(writes==0 && (string)field.Current=="Mic A","open with selected device");
+    field.GameWrite("Mic A");
+    Check(writes==0,"unchanged choice no write");
+    list=new[]{"Mic A","Mic C"};
+    try{field.GameWrite("Mic B");throw new Exception("accepted missing device");}catch(InvalidOperationException){}
+    Check(writes==0,"removed device blocked");
+    list=new[]{"Mic B","Mic A"};
+    field.GameWrite("Mic B");
+    Check(writes==1 && item=="Mic B","device by name after reorder");
+    try{field.GameWrite("Mic A");throw new Exception("accepted stale editor");}catch(InvalidOperationException){}
+    Check(writes==1,"concurrent change blocked");
+    list=new[]{"Mic B","Mic B"};
+    try{row.Editor("General");throw new Exception("duplicate");}catch(InvalidOperationException){}
+    Check(writes==1,"ambiguous names blocked");
+    var range=new GameRange(.01f,.3f,100,false);
+    float live=.05f;
+    var numeric=range.Row("Test",()=>live,x=>live=x).Editor("General");
+    Check(EditLogic.Slider(numeric) && (float)numeric.Current==5,"observed scale used");
+    numeric.GameWrite(7.5f);
+    Check(live==.075f,"scale conversion on apply");
+    try{numeric.GameWrite(10f);throw new Exception("stale edit");}catch(InvalidOperationException){}
+    Check(live==.075f,"stale range change refused");
+    Check(!new GameRange(10,0,1,true).Valid && !new GameRange(0,10,0,false).Valid,"invalid metadata refused");
+    Check(!new GameRange(1,10,1,true).Contains(4.5f) && !range.Contains(1),"invalid steps and range refused");
+}
+{
     int saves=0;
     float live=.142036f;
     var row=GameOption.Percent("Shake",()=>live,v=>live=v,()=>true,()=>saves++);
