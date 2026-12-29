@@ -3,10 +3,10 @@
   "repository": "AFisoW/Easy-Red-2-Redux",
   "component": "combatfeed",
   "pluginId": "er2.reduxcombatfeed",
-  "version": "0.2.3",
-  "tag": "combatfeed-v0.2.3",
-  "asset": "Redux-Combat-Feed-v0.2.3.zip",
-  "archiveSha256": "5331fb33d689e6e06cf3861547326740ef273d10924d5f30e09dab7cabec0bd7",
+  "version": "0.2.4",
+  "tag": "combatfeed-v0.2.4",
+  "asset": "Redux-Combat-Feed-v0.2.4.zip",
+  "archiveSha256": "28f5719fc5c2a29a5d09dfbc5a6beb3b6c933e7da0720cae4181b88963dc2d4f",
   "dll": "ER2.ReduxCombatFeed.dll",
-  "dllSha256": "be3f76ddfb3a620e6a3437c28551db2e0783b2ff171183f995c992f5e1f00909"
+  "dllSha256": "3b755cd9359476da4c3df8c6d49b27f9f7dbcafcdcd2b4d04bddf3c27aa12315"
 }
