@@ -14,7 +14,7 @@ Older downloads and updater versions use the name Redux Configurator for Redux C
 
 - Game menu opens the player settings even in missions. Mirror controls is optional and uses a list for dropdowns. Empty panels return to the player settings.
 
-- Color correction keeps full LUT names and skips blank or ambiguous entries individually. Applying a selection rechecks the live catalog.
+- Color correction now uses the game’s filter list when available. Switch between built-in filters and installed Workshop LUTs during a mission. Numbered entries distinguish repeated labels. Apply rechecks the list before changing the filter.
 
 - Added general settings directly in Game menu. The game's own screen only opens on request. Sensitivity and vertical FOV stay read-only until the game supplies verified slider metadata.
 

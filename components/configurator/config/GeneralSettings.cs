@@ -108,7 +108,7 @@ public sealed partial class Window
             return names;
         }
         string SelectedLut(){Require();return g.LUT_name;}
-        gameRows.Add(GameOption.LutPicker(SelectedLut,Filters,name=>{
+        var fallback=GameOption.LutPicker(SelectedLut,Filters,name=>{
             var before=SelectedLut();
             try{
                 g.ApplyLUT(name,true);
@@ -123,7 +123,65 @@ public sealed partial class Window
                 }
                 throw;
             }
-        },message=>Plugin.Logger.LogInfo(message)));
+        },message=>Plugin.Logger.LogInfo(message));
+        Setting LutEditor(string section){
+            var original=SelectedLut();
+            var keys=Filters().Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct().ToArray();
+            try{
+                var ui=SettingsGUI_V2.instance;
+                if(ui==null)throw new InvalidOperationException("No settings instance.");
+                string[] labels=null;
+                string[] List(){
+                    Require();
+                    if(ui==null || SettingsGUI_V2.instance?.Pointer!=ui.Pointer)
+                        throw new InvalidOperationException("Reopen Game menu.");
+                    var native=ui.GetAvailableLUTs();
+                    var items=new string[native?.Count??0];
+                    for(int i=0;i<items.Length;i++)items[i]=native[i]?.text;
+                    labels=items;
+                    return items;
+                }
+                int Index()=>ui.GetAvailableLUTId();
+                void Apply(int target){
+                    var caption=labels[target];
+                    try{
+                        SettingsGUI_V2.UpdateLUT(target);
+                        var after=SelectedLut();
+                        if(Index()!=target || after==original || (!string.IsNullOrEmpty(original) && string.IsNullOrEmpty(after) && target!=0)
+                            || !GameOption.MatchesLut(after,caption))
+                            throw new InvalidOperationException("Game did not confirm the requested LUT.");
+                        save();
+                        Plugin.Logger.LogInfo($"LUT applied index={target} key={after}");
+                    }catch(Exception e){
+                        Plugin.Logger.LogWarning("LUT apply failed: "+e.Message);
+                        if(current()){
+                            g.ApplyLUT(original,true);
+                            if(SelectedLut()!=original)throw new InvalidOperationException("Check color correction in the original menu.");
+                            save();
+                        }
+                        throw;
+                    }
+                }
+                var field=GameOption.NativeLuts(section,SelectedLut,List,Index,Apply);
+                Plugin.Logger.LogInfo($"LUT catalog native={labels.Length} keys={keys.Length} current={original} index={Index()}");
+                if(keys.Length>labels.Length && keys.Contains(original) && labels.All(x=>keys.Any(k=>GameOption.MatchesLut(k,x))))
+                    throw new InvalidOperationException("Resource catalog includes additional names.");
+                return field;
+            }catch(Exception e){
+                Plugin.Logger.LogInfo($"LUT catalog fallback keys={keys.Length} current={original} reason={e.Message}");
+                if(!string.IsNullOrEmpty(original) && keys.Count(k=>string.Equals(k,original,StringComparison.OrdinalIgnoreCase))!=1)
+                    throw new InvalidOperationException("Current LUT missing or ambiguous. Try again after Workshop content loads.");
+                var editor=fallback.Editor(section);
+                var write=editor.GameWrite;
+                editor.GameWrite=value=>{
+                    if(!keys.SequenceEqual(Filters().Where(x=>!string.IsNullOrWhiteSpace(x)).Distinct()))
+                        throw new InvalidOperationException("LUT catalog changed. Reopen Color correction.");
+                    write(value);
+                };
+                return editor;
+            }
+        }
+        gameRows.Add(fallback with {Editor=LutEditor});
         gameRows.Add(GameOption.Switch("Enable sensitive content",()=>s.disable_censorship,v=>s.disable_censorship=v,current,save));
         notice=gameRows.Any(row=>row.Change==null && row.Editor==null)
             ?"Raw values are read-only. Open the original Settings once, then return here to load available slider ranges."

@@ -25,13 +25,33 @@ void Check(bool test,string name){if(!test)throw new Exception(name);Console.Wri
     Check(changes==1,"reordered native options refused");
 }
 {
+    string[] labels={"Default","B&W","➤Pacific 2","WaW","WaW"};
+    int index=2,writes=0;
+    string[] ids={"Default","B&W","cinematic luts_➤Pacific 2","pack_WaW","other_WaW"};
+    Setting Open()=>GameOption.NativeLuts("Game menu",()=>ids[index],()=>labels,()=>index,i=>{index=i;writes++;});
+    var field=Open();
+    field.GameWrite(field.Current);
+    Check(writes==0,"LUT open does not write");
+    field.GameWrite(field.Choices[1]);
+    Check(index==1,"native monochrome");
+    field=Open();field.GameWrite(field.Choices[2]);
+    Check(index==2,"native return to Pacific");
+    field=Open();field.GameWrite(field.Choices[4]);
+    Check(index==4,"native duplicate WaW label");
+    field=Open();labels=labels.Reverse().ToArray();
+    try{field.GameWrite(field.Choices[2]);throw new Exception("reordered LUTs");}catch(InvalidOperationException){}
+    Check(writes==3,"native stale index blocked");
+    try{Open();throw new Exception("missing LUT");}catch(InvalidOperationException){}
+    Check(writes==3,"native wrong current blocked");
+}
+{
     const string pacific="cinematic luts_➤Pacific 2";
     string current=pacific;
-    string[] entries={null,"",pacific,"Common","Common","B_➤Pacific 2","Normal","  "};
+    string[] entries={null,"",pacific,pacific,"Common","Common","B_➤Pacific 2","Normal","  "};
     int writes=0;
     var row=GameOption.LutPicker(()=>current,()=>entries,x=>{current=x;writes++;},_=>{});
     var field=row.Editor("Game menu");
-    Check(field.Choices.SequenceEqual(new[]{pacific,"B_➤Pacific 2","Normal"}),"LUT filters isolated invalid entries");
+    Check(field.Choices.SequenceEqual(new[]{pacific,"Common","B_➤Pacific 2","Normal"}),"LUT filters isolated invalid entries");
     Check((string)field.Current==pacific && writes==0,"LUT full external key retained");
     field.GameWrite(field.Current);
     Check(writes==0,"LUT confirm untouched");
@@ -46,7 +66,7 @@ void Check(bool test,string name){if(!test)throw new Exception(name);Console.Wri
     entries=new[]{"Normal","normal"};
     try{field.GameWrite("Normal");throw new Exception("ambiguous LUT accepted");}catch(InvalidOperationException){}
     Check(writes==1,"LUT ambiguous after open blocked");
-    entries=new[]{pacific};
+    entries=new[]{pacific,pacific};
     try{field.GameWrite("Normal");throw new Exception("missing LUT accepted");}catch(InvalidOperationException){}
     Check(writes==1,"removed LUT blocked");
     field.GameWrite(pacific);

@@ -51,12 +51,34 @@ internal sealed record GameOption(string Title,bool Binary,Func<string> Read,Act
             throw new FormatException("Enter a percentage from 0 to 100.");
         field.GameWrite(percent);
     }
+    internal static bool MatchesLut(string key,string label){
+        if(string.IsNullOrWhiteSpace(label))return false;
+        if(string.IsNullOrEmpty(key))return true; // implicit game default
+        return key==label || key.EndsWith("_"+label,StringComparison.Ordinal);
+    }
+    internal static Setting NativeLuts(string section,Func<string> read,Func<string[]> list,Func<int> selected,Action<int> apply){
+        var initial=read();
+        var labels=list();
+        var index=selected();
+        if(labels.Length<2 || (uint)index>=(uint)labels.Length || !MatchesLut(initial,labels[index]))
+            throw new InvalidOperationException("Native LUT list does not match the current filter.");
+        var choices=new string[labels.Length];
+        for(int i=0;i<labels.Length;i++)choices[i]=$"{i+1}   {labels[i]}";
+        return new Setting{Type="choice",Label="Color correction",Section=section,Choices=choices,
+            GameRead=()=>choices[index],GameWrite=value=>{
+                int target=Array.IndexOf(choices,value as string);
+                if(target<0 || string.IsNullOrWhiteSpace(labels[target]) ||
+                    !System.Linq.Enumerable.SequenceEqual(labels,list()) || index!=selected() || read()!=initial)
+                    throw new InvalidOperationException("LUT list changed or unavailable. Reopen Color correction.");
+                if(target!=index)apply(target);
+            }};
+    }
     // Unlike a device index, a LUT is addressed by its complete stored key.
     // A bad entry should never prevent another unique key from being used.
     internal static GameOption LutPicker(Func<string> read,Func<string[]> list,Action<string> apply,Action<string> log){
         const string title="Color correction";
         string[] Available(string initial){
-            var all=list()??Array.Empty<string>();
+            var all=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Distinct(list()??Array.Empty<string>(),StringComparer.Ordinal));
             var counts=new System.Collections.Generic.Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
             int empty=0;
             foreach(var item in all){
