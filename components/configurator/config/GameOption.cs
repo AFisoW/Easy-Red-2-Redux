@@ -3,6 +3,28 @@ namespace Redux.Settings;
 internal sealed record GameOption(string Title,bool Binary,Func<string> Read,Action<int> Change)
 {
     internal Func<string,Setting> Editor {get;init;}
+    // Keep indexes local to the exact list that the player opened. Some LUT packs
+    // have identical visible captions but different underlying game entries.
+    internal static GameOption NativeList(string title,Func<string[]> names,Func<int> selected,Action<int> set){
+        string Read(){
+            var index=selected();var values=names();
+            return (uint)index<(uint)values.Length?values[index]??"Unnamed":"Unavailable";
+        }
+        Setting Edit(string section){
+            var values=names();int before=selected();
+            if((uint)before>=(uint)values.Length)throw new InvalidOperationException("Reopen the list.");
+            var captions=new string[values.Length];
+            for(int i=0;i<values.Length;i++)captions[i]=$"{i+1}   {values[i]}";
+            return new Setting{Type="choice",Label=title,Section=section,Choices=captions,
+                GameRead=()=>captions[before],GameWrite=choice=>{
+                    int index=Array.IndexOf(captions,(string)choice);
+                    if(index<0 || before!=selected() || !System.Linq.Enumerable.SequenceEqual(values,names()))
+                        throw new InvalidOperationException("Game options changed. Reopen this list.");
+                    if(index!=before)set(index);
+                }};
+        }
+        return new GameOption(title,false,Read,null){Editor=Edit};
+    }
 
     // Capture full precision for conflict detection. Showing a rounded number must
     // never turn opening and confirming the field into a settings change.

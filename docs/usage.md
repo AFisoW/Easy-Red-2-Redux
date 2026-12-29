@@ -18,7 +18,7 @@ Press F11, choose **Game Settings** beside Hotkeys and select Gameplay, Graphics
 
 Color correction lists uniquely named filters. Keep the complete filter name when comparing packs. An unlisted current value is preserved until you explicitly apply another selection. If your current filter is missing from the list, check the original menu before switching.
 
-When the original settings are already open, **Game menu** mirrors supported active sliders, toggles and drop-downs from the original settings screen. Only **Use original menu** opens that screen from the main menu. If unavailable, open Settings in the game first and then press F11. The original menu handles presets, device selection, special actions and saving for these native controls. Use the original menu if a row is missing or looks wrong.
+**Game menu** always starts on the player profile, even during a mission. Click Color correction to open the searchable list. When the original settings are already open, **Mirror controls** shows supported active sliders, toggles and drop-downs from the original settings screen. Select **< General** to return. Empty panels fall back to the profile. **Return to pause** leaves a mission paused. Only **Use original menu** opens that screen from the main menu. If unavailable, open Settings in the game first and then press F11. The original menu handles presets, device selection, special actions and saving for these native controls. Use the original menu if a row is missing or looks wrong.
 
 ## Redux Combat Feed
 

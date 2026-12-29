@@ -6,10 +6,14 @@ namespace Redux.Settings;
 
 public sealed partial class Window
 {
+    // The game can keep a hidden settings hierarchy alive throughout a mission.
+    // Never let its rows replace the list backed by SavableData.
+    readonly System.Collections.Generic.List<GameOption> mirroredRows=new();
+    bool showMirror;
     int nativeTab=-1,nativeCount=-1;
     IntPtr nativeRoot;
     float nextScan;
-    [HideFromIl2Cpp] void ClearNative(){nativeTab=nativeCount=-1;nativeRoot=IntPtr.Zero;nextScan=0;}
+    [HideFromIl2Cpp] void ClearNative(){showMirror=false;mirroredRows.Clear();nativeTab=nativeCount=-1;nativeRoot=IntPtr.Zero;nextScan=0;}
     [HideFromIl2Cpp] void UseOriginalMenu(bool active){
         if(!active){
             var menu=MainMenu.instance;
@@ -23,38 +27,44 @@ public sealed partial class Window
         requestedPause=false;
         Close();
     }
-    // Read only active controls. No synthetic click on reset, preset, input or device buttons.
-    [HideFromIl2Cpp] bool NativeActive(){
-        var ui=SettingsGUI_V2.instance;
-        return ui!=null && ui.isActiveAndEnabled && ui.contentPage!=null;
+    [HideFromIl2Cpp] void ReturnToGeneral(string reason){
+        ClearNative();optionPage=0;notice=reason;
     }
     [HideFromIl2Cpp] void NativeHeader(){
         try{
             var ui=SettingsGUI_V2.instance;
-            bool active=ui!=null && ui.isActiveAndEnabled && ui.contentPage!=null;
-            if(Button(680+extra,144,225,34,"Use original menu")){UseOriginalMenu(active);return;}
-            if(!active){
-                if(nativeTab>=0)OpenOptions(3);
-                Text(R(245+extra,144,425,34),"Easy Red 2 settings",16,Gold,true);
+            bool active=ui!=null && ui.isActiveAndEnabled && ui.contentPage!=null &&
+                ui.contentPage.gameObject.activeInHierarchy && ui.contentPage.childCount>0;
+            if(Button(680+extra,144,225,34,fromMenu?"Use original menu":"Return to pause")){
+                if(fromMenu)UseOriginalMenu(active);
+                else {requestedPause=false;Close();}
                 return;
             }
-            if(Button(245+extra,144,78,34,"< Tab")){ui.SettingsTabLeft();ClearNative();gameRows.Clear();return;}
-            if(Button(328+extra,144,78,34,"Tab >")){ui.SettingsTabRight();ClearNative();gameRows.Clear();return;}
-            Text(R(418+extra,144,253,34),ui.title?.text??"Settings",16,Gold,true);
-
+            if(!showMirror){
+                Text(R(245+extra,144,242,34),"Easy Red 2 settings",16,Gold,true);
+                if(active && Button(490+extra,144,175,34,"Mirror controls")){
+                    showMirror=true;optionPage=0;notice="";
+                }else return;
+            }
+            if(!active || Button(490+extra,144,175,34,"< General")){
+                ReturnToGeneral("");return;
+            }
+            if(Button(245+extra,144,55,34,"<")){ui.SettingsTabLeft();nextScan=0;optionPage=0;return;}
+            if(Button(307+extra,144,55,34,">")){ui.SettingsTabRight();nextScan=0;optionPage=0;return;}
+            Text(R(370+extra,144,115,34),ui.title?.text??"Settings",14,Gold,true);
             int tab=SettingsGUI_V2.currentOpenedMenu;
             var root=ui.contentPage;
             if(tab!=nativeTab || root.Pointer!=nativeRoot || root.childCount!=nativeCount){
                 if(tab!=nativeTab)optionPage=0;
                 nativeRoot=root.Pointer;nativeTab=tab;nativeCount=root.childCount;
-                nextScan=0;gameRows.Clear();
+                nextScan=0;mirroredRows.Clear();
                 notice="Reading active controls...";
             }
             if(Time.unscaledTime<nextScan)return;
             nextScan=Time.unscaledTime+1;
-            gameRows.Clear();
+            mirroredRows.Clear();
             if(tab==(int)Corvostudio.SettingsData.SettingsPage.controls){
-                notice="Use Hotkeys for keyboard controls or use the original menu.";return;
+                ReturnToGeneral("Use Hotkeys for keyboard controls or use the original menu.");return;
             }
             for(int i=0;i<root.childCount;i++){
                 var child=root.GetChild(i);
@@ -93,20 +103,29 @@ public sealed partial class Window
                         void Set(float value){Check(slider);slider.value=value;}
                         row=row with {Editor=section=>GameOption.PercentageField(title,section,Get,Set)};
                     }
-                    gameRows.Add(row);
+                    mirroredRows.Add(row);
                 }else if(drops.Length==1){
                     var list=drops[0];if(!Ready(list) || list.options.Count<1)continue;
-                    string Read(){Check(list);return list.options[list.value].text;}
-                    void Change(int dir){Check(list);list.value=Math.Clamp(list.value+dir,0,list.options.Count-1);}
-                    gameRows.Add(new GameOption(title,false,Read,Change));
+                    string[] Names(){
+                        Check(list);
+                        var entries=list.options;
+                        var names=new string[entries.Count];
+                        for(int k=0;k<names.Length;k++)names[k]=entries[k]?.text;
+                        return names;
+                    }
+                    string Caption(){Check(list);return list.options[list.value]?.text??"Unnamed";}
+                    var dropdown=GameOption.NativeList(title,Names,
+                        ()=>{Check(list);return list.value;},index=>{Check(list);list.value=index;});
+                    mirroredRows.Add(dropdown with {Read=Caption});
                 }else{
                     var toggle=toggles[0];if(!Ready(toggle))continue;
                     string Read(){Check(toggle);return toggle.isOn?"ON":"OFF";}
                     void Change(int dir){Check(toggle);toggle.isOn=!toggle.isOn;}
-                    gameRows.Add(new GameOption(title,true,Read,Change));
+                    mirroredRows.Add(new GameOption(title,true,Read,Change));
                 }
             }
-            notice=gameRows.Count+" controls. Use the original menu for presets, devices and other special actions.";
-        }catch(Exception e){gameRows.Clear();notice=e.Message;}
+            if(mirroredRows.Count==0){ReturnToGeneral("No active game controls. Showing general settings.");return;}
+            notice=mirroredRows.Count+" controls. Use the original menu for presets, devices and other special actions.";
+        }catch(Exception e){ReturnToGeneral(e.Message);}
     }
 }

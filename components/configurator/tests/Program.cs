@@ -7,6 +7,24 @@ using Redux.Settings;
 using BepInEx.Configuration;
 void Check(bool test,string name){if(!test)throw new Exception(name);Console.WriteLine("PASS "+name);}
 {
+    string[] labels={"Pacific 2","Pacific 2","Neutral"};
+    int index=0,changes=0;
+    var row=GameOption.NativeList("Color correction",()=>labels,()=>index,v=>{changes++;index=v;});
+    Check(row.Editor!=null && row.Change==null,"native dropdown uses full editor without increment buttons");
+    var field=row.Editor("Game menu");
+    Check(field.Choices.Distinct().Count()==3 && changes==0,"duplicate native labels distinguishable on open");
+    field.GameWrite(field.Current);
+    Check(changes==0,"unchanged native selection does not write");
+    field.GameWrite(field.Choices[1]);
+    Check(index==1 && changes==1,"native selection targets exact index");
+    try{field.GameWrite(field.Choices[2]);throw new Exception("stale index");}catch(InvalidOperationException){}
+    Check(changes==1,"native selection changed during edit");
+    field=row.Editor("Game menu");
+    labels=new[]{"Neutral","Pacific 2","Pacific 2"};
+    try{field.GameWrite(field.Choices[2]);throw new Exception("stale list");}catch(InvalidOperationException){}
+    Check(changes==1,"reordered native options refused");
+}
+{
     const string pacific="cinematic luts_➤Pacific 2";
     string current=pacific;
     string[] entries={null,"",pacific,"Common","Common","B_➤Pacific 2","Normal","  "};

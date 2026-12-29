@@ -19,7 +19,7 @@ public sealed partial class Window
     {
         gamePage=true;searchFocus=false;hovered=null;category=tab;optionPage=0;
         gameRows.Clear();notice="";
-        if(tab==3)ClearNative();
+        ClearNative();
         try{
             if(!SavableData.IsDataLoaded())throw new InvalidOperationException("Waiting for game settings.");
             var settings=SavableData.Settings;
@@ -34,7 +34,7 @@ public sealed partial class Window
             void Percent(string title,Func<float> get,Action<float> set)
                 => gameRows.Add(GameOption.Percent(title,get,set,Current,()=>data.SaveData(false)));
             if(tab==3){
-                if(!NativeActive())GeneralRows(s,g,c,Current,()=>data.SaveData(false));
+                GeneralRows(s,g,c,Current,()=>data.SaveData(false));
                 return;
             }
             if(tab==0){
@@ -105,10 +105,11 @@ public sealed partial class Window
         Text(R(245+extra,88,646,46),"Game Settings   /   "+categories[category],22,White,true);
         if(category==3)NativeHeader();
         else Text(R(245+extra,144,661,34),"Current player settings. Changes save immediately.",15,Muted);
-        int pages=Math.Max(1,(gameRows.Count+PerPage-1)/PerPage);
+        var rows=showMirror ? mirroredRows : gameRows;
+        int pages=Math.Max(1,(rows.Count+PerPage-1)/PerPage);
         optionPage=Math.Clamp(optionPage+Math.Sign(wheel),0,pages-1);
-        for(int j=0;j<PerPage && optionPage*PerPage+j<gameRows.Count;j++){
-            var row=gameRows[optionPage*PerPage+j];int y=195+j*51;
+        for(int j=0;j<PerPage && optionPage*PerPage+j<rows.Count;j++){
+            var row=rows[optionPage*PerPage+j];int y=195+j*51;
             Box(R(240+extra,y,667,46),Rail);
             Text(R(253+extra,y,318,46),row.Title,16,White,true);
             try{

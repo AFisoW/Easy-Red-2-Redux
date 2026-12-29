@@ -12,6 +12,8 @@ Older downloads and updater versions use the name Redux Configurator for Redux C
 
 ## Redux Control Center 0.7.0
 
+- Game menu opens the player settings even in missions. Mirror controls is optional and uses a list for dropdowns. Empty panels return to the player settings.
+
 - Color correction keeps full LUT names and skips blank or ambiguous entries individually. Applying a selection rechecks the live catalog.
 
 - Added general settings directly in Game menu. The game's own screen only opens on request. Sensitivity and vertical FOV stay read-only until the game supplies verified slider metadata.
