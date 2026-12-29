@@ -118,6 +118,7 @@ public sealed partial class Window
             if(picking && !paint){DrawPicker();return;}
         }
         if(!picking)Toolbar();
+        if(!picking && pending==null && editing==null && Button(570+extra,729,162,32,"Game Settings",true)){OpenOptions(0);return;}
         if(!paint && !picking && Button(747+extra,729,159,32,"Hotkeys",true)){
             sourceFilter=0;ReadKeys();board=true;searchFocus=false;hovered=null;status="Click a layout to save it. Mod timing still applies.";
             Plugin.Logger.LogInfo($"Hotkeys: {bindings.Count(b=>b.Main!=KeyCode.None)} assigned, {byCode.Count} distinct main keys");
@@ -269,12 +270,12 @@ public sealed partial class Window
             x0=Mathf.Round((Screen.width-(932+extra)*scale)*.5f);y0=Mathf.Round((Screen.height-PanelHeight*scale)*.5f);
             mouse=e.mousePosition;
             if((pending==null && editing==null) || paint){
-                if(board)Keyboard();else DrawPanel();
+                if(gamePage)DrawGameOptions();else if(board)Keyboard();else DrawPanel();
             }
             if(editing!=null)DrawEditor(e);
             if(pending!=null)TimingDialog();
             if(paint && picking)DrawPicker();
-            if(paint&&!board){DrawLegend();if(!picking && pending==null && editing==null)Button(747+extra,729,159,32,"Hotkeys",true);}
+            if(paint&&!board&&!gamePage){DrawLegend();if(!picking && pending==null && editing==null)Button(747+extra,729,159,32,"Hotkeys",true);}
             if(!paint)e.Use();
         }catch(Exception ex){Close();Plugin.Logger.LogWarning(ex.ToString());}
         finally{GUI.color=old;GUI.contentColor=content;GUI.depth=depth;}

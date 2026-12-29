@@ -13,7 +13,7 @@ using Il2CppInterop.Runtime.Attributes;
 using U=UnityEngine.Object;
 
 namespace Redux.Settings;
-[BepInPlugin("er2.reduxconfigurator","Redux Control Center","0.6.12")]
+[BepInPlugin("er2.reduxconfigurator","Redux Control Center","0.7.0")]
 public sealed class Plugin:BasePlugin
 {
     internal static ConfigEntry<KeyCode> Key;

@@ -1,6 +1,6 @@
 # @Plugin GUID|Assembly|Version|Title
 # Section|Key|Label|Type or choices|Min|Max|Step|optional restart
-@er2.reduxcombatfeed|ER2.ReduxCombatFeed|0.2.2|CombatFeed
+@er2.reduxcombatfeed|ER2.ReduxCombatFeed|0.2.3|CombatFeed
 KillFeed|Enabled|Show kill feed|bool
 KillFeed|Rows|Rows|int|1|12|1
 KillFeed|FontSize|Font size|int|12|30|1

@@ -18,6 +18,7 @@ public sealed partial class Window
     bool selectAll,searchFocus,dragging,capturing,right;
     string[] options;
     [HideFromIl2Cpp] void ResetEditors(){
+        EndOptions();
         editing=null;draft=original=null;options=null;
         searchFocus=dragging=capturing=selectAll=false;
         query=buffer=failure="";caret=offset=0;
@@ -92,6 +93,7 @@ public sealed partial class Window
             PickKey(k,e);if(board&&failure.Length==0)SaveDraft();return;
         }
         if(blockedFrame==Time.frameCount && editing?.Type=="key")return;
+        if(gamePage){if(k==KeyCode.Escape)EndOptions();return;}
         if(k==KeyCode.Escape){
             if(editing!=null)Dismiss();
             else if(pending!=null)pending=null;

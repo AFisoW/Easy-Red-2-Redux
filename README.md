@@ -1,6 +1,8 @@
 # Easy Red 2 Redux
 **GobbyLab** · Three independently versioned plugins for Easy Red 2 on Windows.
 
+**Development preview** · [Redux Combat Feed and Game Settings](docs/usage.md#game-settings) are in testing. The downloads below are the stable builds.
+
 ## Downloads
 
 [![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)

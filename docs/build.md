@@ -31,3 +31,14 @@ dotnet run --project components/hook-tests
 ```
 
 QoL generates local reference paths. Keep References.local.props out of Git. The hook tests use synthetic types by default.
+
+## Redux Combat Feed
+
+Use the same local BepInEx references as above. The timeline tests require no game files.
+
+```powershell
+dotnet build components/combatfeed/src -c Release -p:DebugType=None -p:Refs="$refs"
+dotnet run --project components/combatfeed/tests
+```
+
+Install only ER2.ReduxCombatFeed.dll from bin/Release. Verify names, roles, friendly fire and live settings in the game before release.

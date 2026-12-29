@@ -4,6 +4,18 @@
 
 Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
+## Redux Combat Feed 0.2.3
+
+- Added the standalone battlefield feed and personal kill cards. Default limits remain six lines and three cards.
+- Read the bomb carrier from the explosion, share vehicle names between both views and prefer game item names. Incomplete observations can preserve details from the same shooter. Missing attribution can still produce a victim-only line.
+- Kept friendly kills out of personal cards. An aircraft name alone never awards a kill.
+
+## Redux Control Center 0.7.0
+
+- Added **Game Settings** next to Hotkeys. Gameplay, Graphics and Sound use the current game profile. Opening the page does not apply a preset.
+- Added a view of supported controls in the active game menu. Special actions remain in the original UI.
+- Updated the Combat Feed profile while preserving its limits.
+
 ## Redux Control Center 0.6.12
 
 - Renamed Redux Configurator to **Redux Control Center** in the F11 panel, hotkey list and plugin messages. The GobbyLab label stays visible.

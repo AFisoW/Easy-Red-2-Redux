@@ -4,7 +4,7 @@ The original GobbyLab code and tests in this repository are offered under the GN
 
 ## Additional permission under GNU GPL version 3, section 7
 
-For the GobbyLab code in the Redux Minimap and Control Center plugins, the copyright holders granting this permission allow you to link or combine that code with Easy Red 2, the Unity runtime supplied with the game and the corresponding locally generated IL2CPP interoperability assemblies, and to distribute the resulting GobbyLab plugins separately. This permission does not grant rights to redistribute the game, its assets, engine or third-party assemblies. The GPL requirements for the covered plugin code and its modifications remain in effect.
+For the GobbyLab code in the Redux Minimap, Redux Combat Feed and Control Center plugins, the copyright holders granting this permission allow you to link or combine that code with Easy Red 2, the Unity runtime supplied with the game and the corresponding locally generated IL2CPP interoperability assemblies, and to distribute the resulting GobbyLab plugins separately. This permission does not grant rights to redistribute the game, its assets, engine or third-party assemblies. The GPL requirements for the covered plugin code and its modifications remain in effect.
 
 ## Third-party materials and credits
 

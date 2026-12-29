@@ -5,6 +5,7 @@
  </PropertyGroup>
  <ItemGroup>
   <Compile Include="../config/Profiles.cs"/>
+  <Compile Include="../config/GameOption.cs"/>
   <Compile Include="../config/SingleEdit.cs"/>
   <Compile Include="../config/EditLogic.cs"/>
   <Compile Include="../config/Confirmations.cs"/>

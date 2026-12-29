@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net6.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="../src/Timeline.cs" Link="Timeline.cs"/><Compile Include="../src/CardRules.cs" Link="CardRules.cs"/></ItemGroup>
+</Project>

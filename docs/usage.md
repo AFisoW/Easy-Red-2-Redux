@@ -10,6 +10,18 @@ Press F11 from the menu or a mission. Use Ctrl+F to search. Select a value to ed
 
 LIVE settings apply immediately or on the next relevant action. AUTO RELOAD depends on the target plugin. NEXT MISSION and RESTART REQUIRED describe deferred changes. UNVERIFIED means timing is unknown. A personal timing label only records an observation.
 
+## Game Settings
+
+Press F11, choose **Game Settings** beside Hotkeys and select Gameplay, Graphics or Sound on the left. The right pane reads the current game profile. Direct changes save immediately. Change a value back manually to revert it. Mod undo and mod defaults do not apply here.
+
+**Game menu** mirrors supported active sliders, toggles and drop-downs from the original settings screen. From the main menu it can open that screen. If unavailable, open Settings in the game first and then press F11. The original menu handles presets, device selection, special actions and saving for these native controls. Use the original menu if a row is missing or looks wrong.
+
+## Redux Combat Feed
+
+Install one copy of `ER2.ReduxCombatFeed.dll`. The top-left feed shows six events by default (1–12). Personal cards show up to three enemy kills (1–3). Configure them independently in F11 or `BepInEx/config/er2.reduxcombatfeed.cfg`. Disable overlapping feed mods to avoid duplicate HUDs.
+
+The game can report a victim without an identifiable shooter or item. A generic cause or a victim-only line may remain. Distance is estimated at impact. Similar distance and timing alone do not prove a personal kill.
+
 ## Personal Modpack QoL
 
 Install `ER2_PersonalModpack_QoL.dll` once. The plugin includes an adapted Rockfix. Avoid loading a second standalone Rockfix or duplicate targeting filters. In Redux Control Center, choose **Quality of Life → 03 - Vehicle MG**. Both settings apply on the next relevant check. Restart the game after changing `RockTraversalEnabled` or `RockTraversalFastStart`.

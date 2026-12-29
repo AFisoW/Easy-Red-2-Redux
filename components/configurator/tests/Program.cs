@@ -7,6 +7,29 @@ using Redux.Settings;
 using BepInEx.Configuration;
 void Check(bool test,string name){if(!test)throw new Exception(name);Console.WriteLine("PASS "+name);}
 {
+    int writes=0,saves=0;
+    float value=.152f;
+    bool valid=true;
+    var row=GameOption.Percent("test",()=>value,x=>{value=x;writes++;},()=>valid,()=>saves++);
+    for(int i=0;i<100;i++)row.Read();
+    Check(writes==0 && saves==0 && value==.152f,"opening and drawing game values does not save or round");
+    value=.28f;
+    row.Change(1);
+    Check(Math.Abs(value-.29f)<.00001f && writes==1 && saves==1,"latest game state used for edit");
+    value=1;row.Change(1);
+    Check(writes==1 && saves==1,"no change at boundary");
+    value=85;
+    try{row.Change(-1);}catch(InvalidOperationException){}
+    Check(value==85 && writes==1,"unknown slider range refused");
+    valid=false;value=.9f;
+    try{row.Change(-1);}catch(InvalidOperationException){}
+    Check(value==.9f && writes==1,"stale game data refused");
+    bool enabled=false;
+    var sw=GameOption.Switch("flag",()=>enabled,x=>enabled=x,()=>true,()=>throw new IOException());
+    try{sw.Change(1);}catch(IOException){}
+    Check(!enabled,"rollback on save failure");
+}
+{
     var testFile=new ConfigFile(Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".cfg"),false){SaveOnConfigSet=false};
     testFile.Bind("03 - Vehicle MG","TankTargetVetoEnabled",true,"AI MG");
     testFile.Bind("02 - Vehicle Collision","RockTraversalFastStart",true,"startup");
