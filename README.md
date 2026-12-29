@@ -4,7 +4,7 @@
 ## Downloads
 
 [![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)
-[![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.7.0/Redux-Control-Center-v0.7.0.zip)
+[![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.7.1/Redux-Control-Center-v0.7.1.zip)
 [![Download Personal Modpack QoL](https://img.shields.io/badge/Download-Personal%20Modpack%20QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.1.22/GobbyLab-Redux-QoL-v0.1.22.zip)<br>
 [![Download Redux Combat Feed](https://img.shields.io/badge/Download-Redux%20Combat%20Feed-92463f?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/combatfeed-v0.2.3/Redux-Combat-Feed-v0.2.3.zip)
 [![Download Map Data Pack](https://img.shields.io/badge/Download-Map%20Data%20Pack-735319?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip)
@@ -25,7 +25,7 @@ Close Easy Red 2 before updating plugins. Run the updater from a writable folder
 | Component | Version | Function |
 |---|---|---|
 | [Redux Minimap](components/minimap/map) | 0.6.10 | Rotating map, compass, orders, objectives, supplies and optional Battle Hardened routes |
-| [Redux Control Center](components/configurator/config) | 0.7.0 | F11 mod settings, search, undo, hotkeys and game settings including Workshop LUT selection |
+| [Redux Control Center](components/configurator/config) | 0.7.1 | F11 mod settings, search, undo, hotkeys and game settings including Workshop LUT selection |
 | [Redux Combat Feed](components/combatfeed/src) | 0.2.3 | Battlefield feed and personal enemy kill cards |
 | [Personal Modpack QoL](components/QoL) | 0.1.22 | Rock traversal and AI targeting filters. New Iwo Jima stones await a targeted vehicle test |
 
@@ -34,7 +34,7 @@ Close Easy Red 2 before updating plugins. Run the updater from a writable folder
 Install the IL2CPP build of BepInEx used by your Easy Red 2 installation. Run the game once to generate the interop assemblies, then exit. Build the plugins using the [build guide](docs/build.md) or download the release packages. Install each DLL only once under BepInEx/plugins. Back up existing copies outside the plugin directory before replacing them.
 
 - **Redux Minimap** requires local [map data](docs/map-data.md). Use a compatible Immersive HUD cache or the separate data pack. No tactical AI plugin is required.
-- **Redux Control Center** opens with F11. Older updater versions and ZIPs use **Redux Configurator**. The plugin file remains `Redux.ModConfigurator.dll`. Install it only once.
+- **Redux Control Center** opens with F11 and remembers your last view during the session. For read-only game sliders, [learn their ranges once](docs/usage.md#game-settings). Older updater versions and ZIPs use **Redux Configurator**. The plugin file remains `Redux.ModConfigurator.dll`. Install it only once.
 - **Redux Combat Feed** has separate [feed and card settings](docs/usage.md#redux-combat-feed). For game options see [Game Settings](docs/usage.md#game-settings).
 - **Personal Modpack QoL** includes rock traversal and AI targeting filters. See [settings and compatibility](docs/usage.md#personal-modpack-qol).
 
