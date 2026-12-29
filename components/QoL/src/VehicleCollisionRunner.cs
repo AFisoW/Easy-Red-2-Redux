@@ -22,6 +22,7 @@ public sealed class VehicleCollisionRunner : MonoBehaviour
     public void Update()
     {
         LiveConfig.Poll(Time.unscaledTime);
+        PlayerNames.Tick(Time.unscaledTime);
         if (!_firstUpdateLogged)
         {
             _firstUpdateLogged = true;

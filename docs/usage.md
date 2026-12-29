@@ -32,11 +32,28 @@ Install one copy of `ER2.ReduxCombatFeed.dll`. The top-left feed shows six event
 
 The game can report a victim without an identifiable shooter or item. A generic cause or a victim-only line may remain. Distance is estimated at impact. Similar distance and timing alone do not prove a personal kill.
 
+Combat Feed 0.2.4 can use [Player Names](#player-names) from QoL 0.2.0. Update both plugins for this integration. The feed also works without QoL.
+
 ## Personal Modpack QoL
 
 Install `ER2_PersonalModpack_QoL.dll` once. The plugin includes an adapted Rockfix. Avoid loading a second standalone Rockfix or duplicate targeting filters. In Redux Control Center, choose **Quality of Life → 03 - Vehicle MG**. Both settings apply on the next relevant check. Restart the game after changing `RockTraversalEnabled` or `RockTraversalFastStart`.
 
 Cassino confirmed the map-prop callback. A targeted vehicle test on the new Iwo Jima rocks is still pending.
+
+### Player Names
+
+**Co-op testing is pending.** Remote player labels, rank visibility and soldier changes still need host and client testing. A follow-up update may be needed. In solo testing the local player had no rank in the feed, even with replacement off.
+
+Open **F11 → Quality of Life → 04 - Player Names** or edit `BepInEx/config/er2.personalmodpack.qol.cfg`. Changes apply during play. The game supplies the nickname. No separate Steam account lookup is performed.
+
+| Setting | Default | Effect |
+|---|---|---|
+| EnablePlayerNames | On | Turn off to restore the usual game display and names in future events. |
+| ReplaceSoldierNamesWithSteamNames | On | Use the nickname for the main human label and new Combat Feed events. |
+| ShowSoldierNameLabels | On | Show the main name. Recognized rank tags can remain even when hidden. |
+| ShowSteamNameLabels | Off | Keep the extra co-op line where the game draws it. Both lines can show the same nickname. |
+
+The two visibility switches affect overhead labels only. Existing feed events keep their captured names. If a nickname is missing or the label cannot be matched reliably, the original text may remain. Battle Hardened supplies its own tags. The plugins do not invent missing ranks or modify the roster, soldier data or network identities.
 
 ## Minimap
 

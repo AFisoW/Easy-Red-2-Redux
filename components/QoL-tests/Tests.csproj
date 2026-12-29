@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net6.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="../QoL/src/NamePolicy.cs"/><Compile Include="../QoL/src/PlayerNames.cs"/></ItemGroup>
+</Project>

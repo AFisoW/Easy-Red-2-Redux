@@ -32,6 +32,8 @@ dotnet run --project components/hook-tests
 
 QoL generates local reference paths. Keep References.local.props out of Git. The hook tests use synthetic types by default.
 
+Run `dotnet run --project components/QoL-tests` for the Player Names tests with simulated Unity and Photon objects. Use a C# 11-capable compiler and the .NET 6 targeting pack. For SDK 6.0.428, set `$env:LangVersion = 'preview'` in the build shell for the existing list pattern in PropHook. The released QoL DLL retains its internal “player names test 2” log label to preserve the tested binary.
+
 ## Redux Combat Feed
 
 Use the same local BepInEx references as above. The timeline tests require no game files.

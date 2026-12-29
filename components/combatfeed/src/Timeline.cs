@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace ReduxCombat;
 
 internal enum Cause { Unknown, Rifle, Tank, Aircraft, Blast, Grenade, Blade, Road, Fire, Head }
-internal record struct Person(long Id, string Name, string Faction, bool Local);
+internal record struct Person(long Id, string Name, string Faction, bool Local, string RankTag=null);
 internal record struct Shot(Person From, Cause Kind, string Label, bool Head, string Via, int? Range=null, string VehicleName=null, string TargetFaction=null, string HeldGun=null);
 internal static class Names
 {
@@ -89,7 +89,7 @@ internal sealed class Timeline
             if(string.IsNullOrWhiteSpace(hit.Label)) hit.Label=last.Label;
             if(hit.From.Id==last.From.Id){
                 if(last.From.Id!=0){
-                    if(string.IsNullOrWhiteSpace(hit.From.Name))hit.From=hit.From with {Name=last.From.Name};
+                    if(string.IsNullOrWhiteSpace(hit.From.Name))hit.From=hit.From with {Name=last.From.Name,RankTag=last.From.RankTag};
                     if(last.From.Local)hit.From=hit.From with {Local=true};
                 }
                 hit.Range ??= last.Range;

@@ -40,7 +40,12 @@ public sealed partial class Overlay : MonoBehaviour
     static string Display(Person p)
     {
         if(p.Id==0)return "";
-        string name=Clean(p.Name,24);
+        string name=Clean(p.Name,p.RankTag==null?24:int.MaxValue);
+        if(p.RankTag!=null){
+            string tag=" "+Clean(p.RankTag,int.MaxValue);
+            if(name.EndsWith(tag,StringComparison.Ordinal))
+                name=RankFit.Fit(name,tag,s=>s.Length<=24);
+        }
         return name.Length>0?name:p.Local?"Du":"Soldat";
     }
     [HideFromIl2Cpp]

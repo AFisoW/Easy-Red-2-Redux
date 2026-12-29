@@ -81,7 +81,11 @@ public sealed partial class Overlay
             float indent=(cross?68:44)*scale;
             float room=width-indent-(range?86:12)*scale;
             if(l.Key!=r || l.Width!=width || l.Font!=font || l.Range!=range || l.Cross!=cross || l.ShowWeapon!=Plugin.Weapon.Value){
-                l.Name=Fit(title,Display(r.Victim),room);
+                var display=Display(r.Victim);
+                string tag=r.Victim.RankTag==null?null:" "+Clean(r.Victim.RankTag,int.MaxValue);
+                l.Name=tag!=null && display.EndsWith(tag,StringComparison.Ordinal)
+                    ? RankFit.Fit(display,tag,s=>title.CalcSize(new GUIContent(s)).x<=room)
+                    : Fit(title,display,room);
                 l.Weapon=Plugin.Weapon.Value?Fit(detail,Detail(h),room):"";
                 l.Distance=range?h.Range.Value.ToString()+" m":"";
                 l.Width=width;l.Font=font;l.Key=r;l.Cross=cross;l.Range=range;l.ShowWeapon=Plugin.Weapon.Value;

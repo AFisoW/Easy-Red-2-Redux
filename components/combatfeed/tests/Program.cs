@@ -3,6 +3,13 @@ using System;
 using System.Collections.Generic;
 int n=0;
 void Check(bool ok,string name){if(!ok)throw new Exception(name); Console.WriteLine($"PASS {++n} {name}");}
+var tag=RankFit.Tag("Hans [Vet II]", "AF is short on Water [Vet II]");
+Check(tag==" [Vet II]","preserve BH tag");
+Check(RankFit.Fit("AF is short on Water"+tag,tag,x=>x.Length<=24)=="AF is short on… [Vet II]","shorten name before tag");
+Check(RankFit.Tag("Hans","Kev [Vet II]")==null,"nickname is not a rank");
+Check(RankFit.Tag("Hans (Veteran II)","Kev (Veteran II)")==" (Veteran II)","parentheses");
+Check(RankFit.Fit("a🐦bc"+tag,tag,x=>x.Length<=12)=="a… [Vet II]","Unicode");
+Check(RankFit.Fit("Long [Vet II • Scout]"," [Vet II • Scout]",x=>x.Length<=10)=="[Vet II]","priority on small cards");
 var t=new Timeline();
 var output=new List<Report>();
 var a=new Person(1,"A","ATK",false); var v=new Person(2,"B","DEF",false);

@@ -12,6 +12,7 @@ if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
 $searchFolders = @((Join-Path $be 'core'), (Join-Path $be 'interop'))
 $names = @('BepInEx.Core.dll', 'BepInEx.Unity.IL2CPP.dll', '0Harmony.dll',
            'Il2CppInterop.Runtime.dll', 'Assembly-CSharp.dll',
+           'PhotonRealtime.dll', 'PhotonUnityNetworking.dll', 'Photon3Unity3D.dll', 'UnityEngine.IMGUIModule.dll', 'UnityEngine.UI.dll', 'UnityEngine.UIModule.dll', 'UnityEngine.TextRenderingModule.dll',
            'UnityEngine.CoreModule.dll', 'UnityEngine.PhysicsModule.dll',
            'UnityEngine.VehiclesModule.dll', 'Il2Cppmscorlib.dll')
 $missing = @()

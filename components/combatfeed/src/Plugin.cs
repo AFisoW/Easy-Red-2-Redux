@@ -10,7 +10,8 @@ using System.Threading;
 using UnityEngine;
 
 namespace ReduxCombat;
-[BepInPlugin("er2.reduxcombatfeed","Redux Combat Feed","0.2.3")]
+[BepInDependency("er2.personalmodpack.qol", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInPlugin("er2.reduxcombatfeed","Redux Combat Feed","0.2.4")]
 public sealed class Plugin : BasePlugin
 {
     internal static ConfigEntry<bool> Feed, DebugLog, Cards, Distance, Weapon, Headshots;
@@ -29,9 +30,23 @@ public sealed class Plugin : BasePlugin
     {
         if(Interlocked.Increment(ref errors)<=6) Logger.LogWarning(e.ToString());
     }
+    internal static Func<Soldier,string,string> DisplayName;
     public override void Load()
     {
         Logger=Log; main=Environment.CurrentManagedThreadId;
+        DisplayName=null;
+        try{
+            foreach(var a in AppDomain.CurrentDomain.GetAssemblies()){
+                if(a.GetName().Name!="ER2_PersonalModpack_QoL")continue;
+                var m=a.GetType("ER2PersonalModpack.QoL.PlayerNames")?.GetMethod("EventName",
+                    BindingFlags.Static|BindingFlags.Public,null,new[]{typeof(Soldier),typeof(string)},null);
+                if(m!=null){
+                    DisplayName=m.CreateDelegate<Func<Soldier,string,string>>();
+                    Log.LogInfo("Player Names linked for combat events.");
+                }
+                break;
+            }
+        }catch(Exception e){Error(e);}
         Feed=Config.Bind("KillFeed","Enabled",true,"Show the battlefield feed.");
         DebugLog=Config.Bind("Diagnostics","Enabled",true,"Summary every 15 active seconds and first 30 events. No soldier names.");
         Limit=Config.Bind("KillFeed","Rows",6,"1 to 12");
@@ -51,7 +66,7 @@ public sealed class Plugin : BasePlugin
         Distance=Config.Bind("KillCards","ShowDistance",true,"Estimated straight-line range at impact.");
         Weapon=Config.Bind("KillCards","ShowWeapon",true,"Show weapon, vehicle or cause if known.");
         Headshots=Config.Bind("KillCards","ShowHeadshots",true,"Show crosshair for detected headshots.");
-        Log.LogInfo($"CombatFeed 0.2.3 feed={Mode.Feed} cards={Mode.Cards}");
+        Log.LogInfo($"CombatFeed 0.2.4 feed={Mode.Feed} cards={Mode.Cards}");
         Live=new LiveConfig(Config,m=>Log.LogInfo(m),m=>Log.LogWarning(m));
         AddComponent<Overlay>();
         Hooks.Install(new Harmony("er2.reduxcombatfeed"));
@@ -139,7 +154,14 @@ internal static class Hooks
         var p=new Person(s.Pointer.ToInt64(),null,null,false);
         try{p.Local=PlayerController.CharacterIsPlayer(s);}catch(Exception e){Plugin.Error(e);}
         try{p.Faction=s.faction;}catch(Exception e){Plugin.Error(e);}
-        try{p.Name=s.name_surname;}
+        try{
+            p.Name=s.name_surname;
+            if(Plugin.DisplayName!=null){
+                var original=p.Name;
+                p.Name=Plugin.DisplayName(s,original);
+                p.RankTag=RankFit.Tag(original,p.Name);
+            }
+        }
         catch(Exception e){Plugin.Error(e);}
         return p;
     }

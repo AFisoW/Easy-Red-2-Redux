@@ -4,6 +4,22 @@
 
 Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
+## Personal Modpack QoL 0.2.0
+
+- Adds Player Names to QoL. By default, the game nickname replaces the soldier name for human players and the extra co-op line is hidden.
+- Change replacement and both label switches independently during play. Disabling Player Names restores normal labels and names for new events.
+- Keeps recognized Battle Hardened rank tags. Uncertain matches retain their original labels. No changes to network identities or Battle Hardened.
+
+**Co-op testing is pending.** Remote player labels, rank visibility and soldier changes still need host and client testing. A follow-up update may be needed. In solo testing the local player had no rank in the feed, even with replacement off.
+
+## Redux Combat Feed 0.2.4
+
+- Reads human nicknames for new feed entries and personal kill cards when QoL 0.2.0 has name replacement enabled. Hiding HUD labels does not hide event names.
+- Shortens substituted names before recognized rank tags where space permits. Existing events keep their captured names.
+- Still works independently. Team-kill rules, weapon icons and card limits are unchanged.
+
+**Co-op testing is pending.** Remote player labels, rank visibility and soldier changes still need host and client testing. A follow-up update may be needed. In solo testing the local player had no rank in the feed, even with replacement off.
+
 ## Redux Control Center 0.7.1
 
 - Reopen F11 at your last mod, search, hotkey view or game settings page during the same session. The LUT picker returns to the active filter’s page. Unsaved edits are discarded.
