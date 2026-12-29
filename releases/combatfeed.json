@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "repository": "AFisoW/Easy-Red-2-Redux",
+  "component": "combatfeed",
+  "pluginId": "er2.reduxcombatfeed",
+  "version": "0.2.3",
+  "tag": "combatfeed-v0.2.3",
+  "asset": "Redux-Combat-Feed-v0.2.3.zip",
+  "archiveSha256": "5331fb33d689e6e06cf3861547326740ef273d10924d5f30e09dab7cabec0bd7",
+  "dll": "ER2.ReduxCombatFeed.dll",
+  "dllSha256": "be3f76ddfb3a620e6a3437c28551db2e0783b2ff171183f995c992f5e1f00909"
+}

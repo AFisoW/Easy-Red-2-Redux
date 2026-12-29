@@ -3,10 +3,10 @@
   "repository": "AFisoW/Easy-Red-2-Redux",
   "component": "configurator",
   "pluginId": "er2.reduxconfigurator",
-  "version": "0.6.12",
-  "tag": "configurator-v0.6.12",
-  "asset": "Redux-Control-Center-v0.6.12.zip",
-  "archiveSha256": "d0cbb61395cf46e92cddcf6074905b2159ee19b5a41ae8f5cf361cbd0a1b0548",
+  "version": "0.7.0",
+  "tag": "configurator-v0.7.0",
+  "asset": "Redux-Control-Center-v0.7.0.zip",
+  "archiveSha256": "bc1fbace26d96398ac13ff35bbb77c45e7b5f2e1571d268c0b8e15fe4662f77e",
   "dll": "Redux.ModConfigurator.dll",
-  "dllSha256": "9fbb7ab44f34eed0d1b5cb8a42b0224376b72bb391ed24405c19a3427986d5f1"
+  "dllSha256": "f38859de9cea89d3a99b1a61248443844b9e64586e56c386b9853568bc76e576"
 }
