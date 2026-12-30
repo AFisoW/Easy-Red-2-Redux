@@ -19,7 +19,7 @@ Older downloads and updater versions use the name Redux Configurator for Redux C
 - Change replacement and both label switches independently during play. Disabling Player Names restores normal labels and names for new events.
 - Keeps recognized Battle Hardened rank tags. Uncertain matches retain their original labels. No changes to network identities or Battle Hardened.
 
-**Co-op testing is pending.** Remote player labels, rank visibility and soldier changes still need host and client testing. A follow-up update may be needed. In solo testing the local player had no rank in the feed, even with replacement off.
+**Co-op tested on Saint-Lô and Pointe du Hoc.** Both players could see each other’s Steam names and switch the options during play. Battle Hardened ranks were visible above teammates but may be missing from individual Combat Feed entries.
 
 ## Redux Combat Feed 0.2.4
 
@@ -27,7 +27,7 @@ Older downloads and updater versions use the name Redux Configurator for Redux C
 - Shortens substituted names before recognized rank tags where space permits. Existing events keep their captured names.
 - Still works independently. Team-kill rules, weapon icons and card limits are unchanged.
 
-**Co-op testing is pending.** Remote player labels, rank visibility and soldier changes still need host and client testing. A follow-up update may be needed. In solo testing the local player had no rank in the feed, even with replacement off.
+**Co-op tested on Saint-Lô and Pointe du Hoc.** Both players could see each other’s Steam names and switch the options during play. Battle Hardened ranks were visible above teammates but may be missing from individual Combat Feed entries.
 
 ## Redux Control Center 0.7.1
 

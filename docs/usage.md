@@ -60,7 +60,7 @@ Cassino confirmed the map-prop callback. A targeted vehicle test on the new Iwo 
 
 ### Player Names
 
-**Co-op testing is pending.** Remote player labels, rank visibility and soldier changes still need host and client testing. A follow-up update may be needed. In solo testing the local player had no rank in the feed, even with replacement off.
+**Co-op tested on Saint-Lô and Pointe du Hoc.** Both players could see each other’s Steam names and switch the options during play. Battle Hardened ranks were visible above teammates but may be missing from individual Combat Feed entries.
 
 Open **F11 → Quality of Life → 04 - Player Names** or edit `BepInEx/config/er2.personalmodpack.qol.cfg`. Changes apply during play. The game supplies the nickname. No separate Steam account lookup is performed.
 

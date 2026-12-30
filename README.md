@@ -33,7 +33,7 @@ Close Easy Red 2 before updating plugins. Run the updater from a writable folder
 
 QoL 0.2.0 uses the player nickname by default. Update Combat Feed to 0.2.4 as well for nicknames in the feed and cards. Both plugins work independently.
 
-**Co-op testing is pending.** Remote player labels, rank visibility and soldier changes still need host and client testing. A follow-up update may be needed. In solo testing the local player had no rank in the feed, even with replacement off.
+**Co-op tested on Saint-Lô and Pointe du Hoc.** Both players could see each other’s Steam names and switch the options during play. Battle Hardened ranks were visible above teammates but may be missing from individual Combat Feed entries.
 
 ## Getting started
 
