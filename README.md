@@ -12,7 +12,7 @@
 
 **Choose the ZIP for the component you want.** Each plugin has its own version. GitHub’s “Latest” label applies to just one release. The buttons above point to the current downloads for each component.
 
-**Only the GobbyLab Plugin Updater updates itself automatically.** Starting with 1.2.0, it checks for a newer stable build at startup, verifies the signed ZIP and restarts before showing the window. It checks plugin versions but **never installs a plugin update until you click Update on that plugin’s row**.
+**Only the GobbyLab Plugin Updater updates itself automatically.** Starting with 1.2.0, it checks for a newer stable build at startup, verifies the signed ZIP and restarts before showing the window. **Plugin updates always require a click.** Choose **Update** for one installed plugin or **Update All** for all available upgrades.
 
 **Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.3.0/GobbyLab.Plugin.Updater-1.3.0.zip) before updating Redux Control Center. Older builds expect the former ZIP name.
 
@@ -45,3 +45,5 @@ Install the IL2CPP build of BepInEx used by your Easy Red 2 installation. Run th
 - **Personal Modpack QoL** includes rock traversal and AI targeting filters. See [settings and compatibility](docs/usage.md#personal-modpack-qol).
 
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits and license scope](NOTICE.md)
+
+**Make your OWN experience. We just make it easier.**

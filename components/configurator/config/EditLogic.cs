@@ -73,6 +73,7 @@ internal sealed class History
     readonly List<(Setting Row,object Before,object After)> edits=new();
     internal int Count=>edits.Count;
     internal void Clear()=>edits.Clear();
+    internal void Forget(string path)=>edits.RemoveAll(x=>!x.Row.Game && string.Equals(Path.GetFullPath(x.Row.File.ConfigFilePath),path,StringComparison.OrdinalIgnoreCase));
     internal string Label=>Count==0?"Undo":$"Undo ({Count})";
     static bool Same(Setting a,Setting b){
         if(ReferenceEquals(a,b))return true;

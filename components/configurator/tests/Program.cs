@@ -7,6 +7,152 @@ using Redux.Settings;
 using BepInEx.Configuration;
 void Check(bool test,string name){if(!test)throw new Exception(name);Console.WriteLine("PASS "+name);}
 {
+    string dirRestore=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
+    var backupsDir=Path.Combine(dirRestore,"ReduxBackups");
+    Directory.CreateDirectory(dirRestore);
+    try{
+        string main=Path.Combine(dirRestore,"Alpha.cfg"),pair=Path.Combine(dirRestore,"Other.cfg");
+        var primaryCfg=new ConfigFile(main,true);
+        var keyA=primaryCfg.Bind("Options","Count",3,new ConfigDescription("",new AcceptableValueRange<int>(1,20)));
+        var keyB=primaryCfg.Bind("Options","Enabled",true);
+        var secondCfg=new ConfigFile(main,false){SaveOnConfigSet=false};
+        var keyC=secondCfg.Bind("Options","Count",3);
+        var otherCfg=new ConfigFile(pair,true);
+        var keyD=otherCfg.Bind("Options","Amount",1);
+        var store=new Saver(backupsDir);
+        store.Register(secondCfg);
+        var undo=new History();
+        byte[] earliest=File.ReadAllBytes(main);
+        undo.Commit(store,Extras.Bind(primaryCfg,keyA.Definition),8);
+        undo.Commit(store,Extras.Bind(primaryCfg,keyB.Definition),false);
+        undo.Commit(store,Extras.Bind(otherCfg,keyD.Definition),5);
+        var before=File.ReadAllBytes(main);
+        var otherBefore=File.ReadAllBytes(pair);
+        List<FileInfo> ListBackups()=>new BackupCleanup(dirRestore,5).Versions[main];
+        var versions=ListBackups();
+        Check(versions.Count==2&&File.ReadAllBytes(versions.Last().FullName).SequenceEqual(earliest),"all versions newest first");
+        void Refuse(Action run,string label){
+            try{run();throw new Exception("accepted "+label);}
+            catch(IOException){}catch(InvalidDataException){}
+            Check(before.SequenceEqual(File.ReadAllBytes(main)),label);
+        }
+        Refuse(()=>store.Review(main,new BackupCleanup(dirRestore,5).Versions[pair][0]),"foreign backup rejected");
+        var old=store.Review(main,versions.Last());
+        var fog=Extras.Bind(primaryCfg,keyB.Definition);
+        fog.Label="Fog";
+        Saver.RestorePlan PreviewFile(FileInfo f)=>store.Preview(main,f,new[]{fog});
+        var proposed=PreviewFile(versions.Last());
+        Check(proposed.Differences.Length==2&&proposed.Differences.Any(d=>d.Label=="Fog"&&d.Current=="OFF"&&d.Restored=="ON"),"preview shows friendly label and OFF to ON");
+        Check(proposed.Differences.Single(d=>d.Label=="Count").Current=="8"&&proposed.Differences.Single(d=>d.Label=="Count").Restored=="3","typed numerical comparison and duplicate suppression");
+        Check(PreviewFile(versions.First()).Differences.Single().Label=="Fog","unchanged settings omitted");
+        Check(keyA.Value==8&&!keyB.Value&&before.SequenceEqual(File.ReadAllBytes(main))&&ListBackups().Count==2,"preview does not mutate live or saved settings");
+        primaryCfg.SaveOnConfigSet=false;
+        keyA.Value=12;
+        Refuse(()=>store.Restore(proposed),"concurrent live edit detected before restore");
+        keyA.Value=8;
+        primaryCfg.SaveOnConfigSet=true;
+        Check(before.SequenceEqual(File.ReadAllBytes(main))&&ListBackups().Count==2,"review and cancel are read only");
+        File.AppendAllText(main,"# concurrent change");
+        try{store.Restore(old);throw new Exception("missed concurrent change");}catch(IOException){}
+        Check(File.ReadAllText(main).EndsWith("# concurrent change")&&ListBackups().Count==2,"external edit protected");
+        File.WriteAllBytes(main,before);
+        var stale=store.Review(main,versions.First());
+        File.AppendAllText(versions.First().FullName,"# modified");
+        Refuse(()=>store.Restore(stale),"backup changed after preview");
+        store.Restore(old);
+        undo.Forget(main);
+        Check(undo.Count==1&&otherBefore.SequenceEqual(File.ReadAllBytes(pair)),"only restored configuration leaves undo history");
+        Check(earliest.SequenceEqual(File.ReadAllBytes(main))&&keyA.Value==3&&keyB.Value&&keyC.Value==3,"byte-exact full restore with live copies");
+        Check(primaryCfg.SaveOnConfigSet&&!secondCfg.SaveOnConfigSet,"autosave restored after reload");
+        Check(ListBackups().Count==3&&File.ReadAllBytes(ListBackups()[0].FullName).SequenceEqual(before),"previous state backed up first");
+        var next=new Saver(backupsDir);
+        next.Register(primaryCfg);
+        next.Restore(next.Review(main,ListBackups()[0]));
+        Check(before.SequenceEqual(File.ReadAllBytes(main))&&keyA.Value==8&&!keyB.Value,"previous state restorable across sessions");
+        Refuse(()=>next.Review(main,ListBackups().Last(x=>File.ReadAllBytes(x.FullName).SequenceEqual(before))),"already active skipped");
+        void FakeBackup(string content)=>BackupCleanup.Save(backupsDir,main,System.Text.Encoding.UTF8.GetBytes(content));
+        FakeBackup("[Options]\nCount = 8\nEnabled = false\n[Legacy]\nFog = true\nToken = keepPrivate");
+        var unknownPreview=next.Preview(main,ListBackups()[0],new[]{fog});
+        Check(unknownPreview.Differences.Length==2&&unknownPreview.Differences.Any(d=>d.Section=="Legacy"&&d.Label=="Fog"&&d.Note=="File only"&&d.Restored=="ON"),"unregistered keys have file labels");
+        Check(unknownPreview.Differences.Single(d=>d.Label=="Token").Restored=="Hidden","secret values are masked");
+        FakeBackup("# updated comments\n[Options]\nCount = 8\nEnabled = false");
+        Check(next.Preview(main,ListBackups()[0],new[]{fog}).Differences.Length==0,"comments do not count as settings");
+        FakeBackup("[Options]\nCount = 99");
+        Refuse(()=>next.Restore(next.Review(main,ListBackups()[0])),"invalid range rejected");
+        FakeBackup("[Options]\nCount = 5\nCount = 4");
+        Refuse(()=>next.Review(main,ListBackups()[0]),"duplicate values rejected");
+        FakeBackup("[Other]\nKey = 8");
+        Refuse(()=>next.Restore(next.Review(main,ListBackups()[0])),"wrong schema rejected");
+        FakeBackup("[Options]\nCount = 9");
+        Check(next.Preview(main,ListBackups()[0],new[]{fog}).Differences.Any(d=>d.Label=="Fog"&&d.Note=="Default"&&d.Restored=="ON"),"missing setting explicitly reports default");
+        next.Restore(next.Review(main,ListBackups()[0]));
+        Check(keyA.Value==9&&keyB.Value,"settings introduced since backup reset to defaults");
+        var active=File.ReadAllBytes(main);
+        var review=next.Review(main,ListBackups()[0]);
+        EventHandler veto=(_,_)=>{if(keyA.Value==8)keyA.Value=6;};
+        keyA.SettingChanged+=veto;
+        try{next.Restore(review);throw new Exception("rejected value accepted");}
+        catch(IOException e){Check(e.Message.Contains("recovered"),"rejected reload reported");}
+        finally{keyA.SettingChanged-=veto;}
+        Check(active.SequenceEqual(File.ReadAllBytes(main))&&keyA.Value==9&&keyB.Value&&primaryCfg.SaveOnConfigSet,"rollback after plugin rejects restored value");
+        Directory.Move(backupsDir,backupsDir+".moved");
+        try{next.Restore(review);throw new Exception("missing backup accepted");}catch(IOException){}
+        Check(active.SequenceEqual(File.ReadAllBytes(main)),"missing backup leaves active file intact");
+    }finally{Directory.Delete(dirRestore,true);}
+}
+{
+    string configRoot=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
+    var historyDir=Path.Combine(configRoot,"ReduxBackups");
+    Directory.CreateDirectory(configRoot);
+    try{
+        string main=Path.Combine(configRoot,"same.cfg"),other=Path.Combine(configRoot,"sub","same.cfg");
+        Directory.CreateDirectory(Path.GetDirectoryName(other));
+        var cfgFile=new ConfigFile(main,true);
+        var amount=cfgFile.Bind("Backups","KeepLatest",BackupCleanup.DefaultKeep,new ConfigDescription("manual",new AcceptableValueList<int>(BackupCleanup.Retention)));
+        Check(amount.Value==5&&BackupCleanup.Retention.SequenceEqual(new[]{1,3,5,10,20}),"retention choices with default five");
+        Check(BackupCleanup.ScrollPage(0,3f,3)==1&&BackupCleanup.ScrollPage(2,-0.1f,3)==1,"one page per wheel event in either direction");
+        Check(BackupCleanup.ScrollPage(0,-1,2)==0&&BackupCleanup.ScrollPage(2,1,2)==2&&BackupCleanup.ScrollPage(0,1,0)==0,"wheel stops at both ends and on single page");
+        Check(BackupCleanup.ScrollPage(2,0,3)==2,"redrawing keeps current page");
+        var pref=Extras.Bind(cfgFile,amount.Definition);
+        var writerTest=new Saver(historyDir);
+        foreach(int n in new[]{3,10,20,5,10,1,20,5})writerTest.Apply(pref,n);
+        var active=File.ReadAllBytes(main);
+        Check(amount.Value==5&&new BackupCleanup(configRoot,5).Total==8,"every config change backed up, retention saved");
+        writerTest.Apply(pref,5);
+        Check(new BackupCleanup(configRoot,5).Total==8,"no redundant backup for same value");
+        File.WriteAllBytes(other,active);
+        for(int i=0;i<6;i++)BackupCleanup.Save(historyDir,other,new[]{(byte)i});
+        var single=new BackupCleanup(configRoot,1);
+        Check(single.Candidates.Count==12&&single.Versions.Values.All(v=>v.Skip(1).All(single.Candidates.Contains)&&!single.Candidates.Contains(v[0])),"only newest per path survives keep one");
+        Check(single.Versions.Values.SelectMany(v=>v).All(f=>File.Exists(f.FullName)),"choosing one does not remove any files");
+        var initial=new BackupCleanup(configRoot,5);
+        Check(initial.Total==14&&initial.Candidates.Count==4,"separate history for duplicate filenames");
+        Check(new BackupCleanup(configRoot,3).Candidates.Count==8&&new BackupCleanup(configRoot,10).Candidates.Count==0&&new BackupCleanup(configRoot,20).Candidates.Count==0,"retention options");
+        try{new BackupCleanup(configRoot,0);throw new Exception("accepted zero");}catch(ArgumentOutOfRangeException){}
+        var first=initial.Candidates.First();
+        var unknown=Path.Combine(first.DirectoryName,"same.cfg.000000000000.bak");
+        File.WriteAllText(unknown,"unrelated");
+        Directory.CreateDirectory(Path.Combine(historyDir,"other"));
+        File.Copy(first.FullName,Path.Combine(historyDir,"other",first.Name));
+        if(!OperatingSystem.IsWindows()){
+            var fake=Path.Combine(historyDir,"20000101-123456-000");
+            Directory.CreateDirectory(fake);
+            File.CreateSymbolicLink(Path.Combine(fake,first.Name),main);
+            Directory.CreateSymbolicLink(Path.Combine(historyDir,"20000101-123457-000"),first.DirectoryName);
+            Check(Recycle.Start(initial).Result.Contains("unavailable"),"no fallback outside Windows");
+        }
+        Check(new BackupCleanup(configRoot,5).Total==14,"unrecognized backups and links ignored");
+        Check(initial.Run(_=>false).Contains("Failed: 4")&&initial.Candidates.All(f=>File.Exists(f.FullName)),"recycle rejection preserves files");
+        File.AppendAllText(first.FullName,"x");
+        int attempts=0;
+        var outcome=initial.Run(p=>{attempts++;if(attempts==1)throw new IOException();File.Move(p,Path.Combine(configRoot,Guid.NewGuid().ToString()));return true;});
+        Check(attempts==3&&outcome.Contains("Skipped: 1")&&outcome.Contains("Failed: 1")&&outcome.Contains("Bin: 2"),"preview revalidated, thrown error isolated");
+        Check(active.SequenceEqual(File.ReadAllBytes(main))&&active.SequenceEqual(File.ReadAllBytes(other))&&File.ReadAllText(unknown)=="unrelated","active files and unrelated backups intact");
+        File.Move(other,other+".disabled");
+        Check(new BackupCleanup(configRoot,5).Total<=8,"orphaned backups excluded");
+    }finally{Directory.Delete(configRoot,true);}
+}
+{
     string[] labels={"Pacific 2","Pacific 2","Neutral"};
     int index=0,changes=0;
     var row=GameOption.NativeList("Color correction",()=>labels,()=>index,v=>{changes++;index=v;});
@@ -478,7 +624,7 @@ try{
     Check(!one.Value && !oneB.Value && two.Value==5 && twoB.Value==6,"only matching live keys synchronized");
     Check(primary.SaveOnConfigSet && !copy.SaveOnConfigSet,"per-copy autosave restored");
     Check(File.ReadAllBytes(file).SequenceEqual(System.Text.Encoding.Latin1.GetBytes("# Café\r\n[A]\r\n Enabled  = false  \r\nOther = 1\r\n[B]\nEnabled = true")),"byte-exact legacy, CRLF and volatile value preservation");
-    Check(File.ReadAllBytes(Directory.GetFiles(Path.Combine(lab,"backups")).Single()).SequenceEqual(origin),"exact backup");
+    Check(File.ReadAllBytes(Directory.GetFiles(Path.Combine(lab,"backups"),"*.bak",SearchOption.AllDirectories).Single()).SequenceEqual(origin),"exact backup");
     var utf=System.Text.Encoding.UTF8;
     var bytes=utf.GetBytes("\uFEFF[Ä]\nÖ = 1\n");
     Check(utf.GetString(SingleEdit.Patch(bytes,new ConfigDefinition("Ä","Ö"),"2"))=="\uFEFF[Ä]\nÖ = 2\n","UTF-8 BOM and Unicode key");

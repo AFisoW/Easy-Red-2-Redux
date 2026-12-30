@@ -122,6 +122,7 @@ public sealed partial class Window
             if(picking && !paint){DrawPicker();return;}
         }
         if(!picking)Toolbar();
+        if(!paint && !picking && pending==null && editing==null && Button(451+extra,729,107,32,"Backups",true)){backups=true;RefreshBackups();return;}
         if(!paint && !picking && pending==null && editing==null && Button(570+extra,729,162,32,"Game Settings",true)){OpenOptions(0);return;}
         if(!paint && !picking && Button(747+extra,729,159,32,"Hotkeys",true)){
             ReadKeys();board=true;searchFocus=false;hovered=null;status="Click a layout to save it. Mod timing still applies.";
@@ -161,14 +162,14 @@ public sealed partial class Window
                 if(R(10,(groups.Count>8?126:91)+(j-start)*56,197+extra,54).Contains(mouse))
                     hint=groups[j].Mod+"  /  "+groups[j].Title;
         }
-        Text(R(26,598,880,36),hint,15,Muted);
+        Text(R(26,598,880,36),R(451+extra,729,107,32).Contains(mouse)?"Review configuration backups and choose how many to keep per file.":hint,15,Muted);
         Text(R(26,632,880+extra,26),"Click a value to edit it. Ctrl+F searches settings. Ctrl+Z restores the last changed setting to its original value.",14,Muted);
         Text(R(26,662,880+extra,26),"Timing tells you when a saved change takes effect in the game. UNVERIFIED means the timing is unknown.",14,White);
         Text(R(26,688,880+extra,26),"Click Timing... to record what you observed. This only changes your personal label.",14,White);
         if(groups.Count>0){
             if(Button(26,729,132,31,"<  Previous mod")){MoveMod(-1);return;}
             if(Button(170,729,132,31,"Next mod  >")){MoveMod(1);return;}
-            Text(R(330,728,390,31),$"Section {index+1} of {groups.Count}",14,Muted);
+            Text(R(311,728,138+extra,31),$"Section {index+1} of {groups.Count}",14,Muted);
         }
         if(groups.Count==0)return;
         var g=groups[index];
@@ -273,6 +274,7 @@ public sealed partial class Window
             scale=Math.Min(scale,Math.Max(1f,Screen.height/940f));
             x0=Mathf.Round((Screen.width-(932+extra)*scale)*.5f);y0=Mathf.Round((Screen.height-PanelHeight*scale)*.5f);
             mouse=e.mousePosition;
+            if(backups){DrawBackups();if(!paint)e.Use();return;}
             if((pending==null && editing==null) || paint){
                 if(gamePage)DrawGameOptions();else if(board)Keyboard();else DrawPanel();
             }
@@ -283,6 +285,7 @@ public sealed partial class Window
                 DrawLegend();
                 // Hover help paints over the footer. Draw both actions above it.
                 if(!picking && pending==null && editing==null){
+                    Button(451+extra,729,107,32,"Backups",true);
                     Button(570+extra,729,162,32,"Game Settings",true);
                     Button(747+extra,729,159,32,"Hotkeys",true);
                 }

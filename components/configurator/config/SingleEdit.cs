@@ -58,9 +58,8 @@ internal static class SingleEdit
     }
 }
 
-internal sealed class Saver
+internal sealed partial class Saver
 {
-    readonly HashSet<string> saved=new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string,List<ConfigFile>> files=new(StringComparer.OrdinalIgnoreCase);
     readonly string folder;
     internal Saver(string folder){this.folder=folder;}
@@ -90,13 +89,7 @@ internal sealed class Saver
         byte[] before=exists?File.ReadAllBytes(path):Array.Empty<byte>();
         Sidecars.Verify(row.File,before);
         var after=SingleEdit.Patch(before,key,encoded);
-        if(exists && !saved.Contains(path)){
-            Directory.CreateDirectory(folder);
-            var hash=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(path)))[..12];
-            using(var backup=new FileStream(Path.Combine(folder,Path.GetFileName(path)+"."+hash+".bak"),FileMode.CreateNew,FileAccess.Write))
-                backup.Write(before);
-            saved.Add(path);
-        }
+        if(exists && !before.SequenceEqual(after))BackupCleanup.Save(folder,path,before);
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         var temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
         try{

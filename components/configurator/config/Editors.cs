@@ -99,6 +99,7 @@ public sealed partial class Window
     }
     [HideFromIl2Cpp] void KeyInput(Event e){
         var k=e.keyCode;
+        if(backups){if(k==KeyCode.Escape){BackupBack();}return;}
         if(capturing){
             blockedFrame=Time.frameCount;
             if(k==KeyCode.Escape){if(board)Dismiss();else capturing=false;return;}

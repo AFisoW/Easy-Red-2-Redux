@@ -7,6 +7,9 @@
   <Compile Include="../config/Profiles.cs"/>
   <Compile Include="../config/GameOption.cs"/><Compile Include="../config/RangeCache.cs"/>
   <Compile Include="../config/SingleEdit.cs"/>
+  <Compile Include="../config/BackupCleanup.cs"/>
+  <Compile Include="../config/BackupRestore.cs"/>
+  <Compile Include="../config/Recycle.cs"/>
   <Compile Include="../config/EditLogic.cs"/>
   <Compile Include="../config/Confirmations.cs"/>
   <EmbeddedResource Include="../config/ReduxManifest.txt" LogicalName="Redux.ReduxManifest.txt"/>

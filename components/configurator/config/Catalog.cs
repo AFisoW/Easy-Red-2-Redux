@@ -104,7 +104,8 @@ internal sealed class Setting
             result=Math.Clamp(step>0?MathF.BitIncrement(result):MathF.BitDecrement(result),(float)Min,(float)Max);
         return result;
     }
-    internal string Value=>Entry.BoxedValue switch{
+    internal string Value=>Display(Entry.BoxedValue);
+    internal static string Display(object value)=>value switch{
         null=>"",
         bool b=>b?"ON":"OFF",float f=>f.ToString("R",CultureInfo.InvariantCulture),
         "Day"=>"Day","Night"=>"Night","Sun"=>"Sun","Clock"=>"Clock",var v=>EditLogic.Format(v)};

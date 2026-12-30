@@ -44,3 +44,7 @@ dotnet run --project components/combatfeed/tests
 ```
 
 Install only ER2.ReduxCombatFeed.dll from bin/Release. Verify names, roles, friendly fire and live settings in the game before release.
+
+### Backup cleanup tests
+
+The Control Center test project exercises retention, repeated saves, changed files and a failing recycle operation using disposable configurations. Restore tests cover value previews, changed files, safety copies and plugin rejection. The Windows shell operation is a separate manual test. Check that the selected backup appears in the Windows Recycle Bin and that active files and retained backups stay in place.

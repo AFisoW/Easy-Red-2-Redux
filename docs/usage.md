@@ -10,6 +10,24 @@ Press F11 from the menu or a mission. Use Ctrl+F to search. Select a value to ed
 
 LIVE settings apply immediately or on the next relevant action. AUTO RELOAD depends on the target plugin. NEXT MISSION and RESTART REQUIRED describe deferred changes. UNVERIFIED means timing is unknown. A personal timing label only records an observation.
 
+### Configuration backups
+
+Open **F11 → Backups** from the mod settings overview. Each changed save preserves the previous contents of an existing mod configuration.
+
+Keep 1, 3, 5 (default), 10 or 20 backups per configuration. Selecting 1 keeps the newest backup of each file at the next confirmed cleanup. This saves the preference immediately in er2.reduxconfigurator.cfg under Backups / KeepLatest. Changing the preference also backs up that configuration if it already exists. No cleanup runs automatically.
+
+Choose **Restore Configuration** to recover a complete file across sessions. Pick the mod and file, then a local time. Use the mouse wheel or Previous and Next on either list. Review the details and choose **Back Up and Restore**. This saves the current file first, so you can restore it later from the same list. Older backups may lack new settings, which can return to defaults. Restart Easy Red 2 to apply all changes. Undo history is cleared only for the restored file.
+
+Select **Clean Up Backups**, review the count and choose **Move to Recycle Bin** or **Cancel**. Use **Refresh** to rescan. If Windows cannot recycle a file, there is no permanent delete fallback. Check failed counts and Windows Recycle Bin before repeating. Restore individual backups through Windows.
+
+Only regular, nonempty backup files directly under BepInEx/config/ReduxBackups/yyyyMMdd-HHmmss-fff qualify. Names must match an existing .cfg file and its original path hash. Moved or missing configurations, unrecognized names, linked paths and empty folders are left alone. Backup order uses the timestamps in folder names. Newly eligible files are excluded until a new preview. Changes to live ER2 settings outside this config writer do not create mod configuration backups.
+
+The desktop updater keeps plugin DLL backups separately. This page never processes them.
+
+#### Restore preview
+
+The review screen shows Current and After restore values side by side. Registered settings use the labels available in Control Center. Default marks a missing key that will use its registered default. File only identifies entries without a live binding. Their section and key come from the file. The mouse wheel and page buttons work on the preview too. Cancel leaves the files untouched. If an active setting changes during review, select the backup again.
+
 ## Game Settings
 
 Press **F11 → Game Settings**. Select **Gameplay**, **Graphics**, **Sound** or **General**. General includes language, microphone, fullscreen, sensitivity, vertical field of view, color correction and sensitive content. ER2 supplies the current values. Opening this screen applies no presets.

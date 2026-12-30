@@ -4,6 +4,15 @@
 
 Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
+## Redux Control Center 0.8.0
+
+- Open Backups from the F11 mod settings footer. Keep 1, 3, 5 (default), 10 or 20 backups per configuration.
+- Review the number of eligible files and confirm before moving them to the Windows Recycle Bin. The result reports moved, skipped and failed files.
+- Preserve the previous contents before every changed save to an existing mod configuration through the Control Center. Version 0.7.1 saved the first change per file per session.
+- Restore an entire configuration by name and local time from Backups. Save a recovery copy before replacement, check for intervening edits and reload registered settings. Clear Undo for that configuration only.
+- Use the mouse wheel or Previous and Next to page through configurations and saved versions.
+- Preview changed settings by section and display name before confirming a full restore. Compare Current with After restore and review default and file-only values.
+
 ## Personal Modpack QoL 0.2.0
 
 - Adds Player Names to QoL. By default, the game nickname replaces the soldier name for human players and the extra co-op line is hidden.

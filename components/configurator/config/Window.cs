@@ -16,17 +16,21 @@ namespace Redux.Settings;
 [BepInPlugin("er2.reduxconfigurator","Redux Control Center",Plugin.Release)]
 public sealed class Plugin:BasePlugin
 {
-    internal const string Release="0.7.1";
+    internal const string Release="0.8.0";
     internal const string Badge="v"+Release;
     internal static ConfigEntry<KeyCode> Key;
     internal static ConfigEntry<string> Layout;
     internal static Setting LayoutRow,ToggleRow;
+    internal static ConfigEntry<int> Keep;
+    internal static Setting KeepRow;
     internal static ManualLogSource Logger;
     internal static string Manifest;
     public override void Load(){
         Key=Config.Bind("Window","Hotkey",KeyCode.F11,"Toggle the in-game settings panel.");
         if(Key.Value==KeyCode.None)Key.Value=KeyCode.F11;
         Layout=Config.Bind("Window","KeyboardLayout","QWERTZ",new ConfigDescription("Physical keyboard display used on opening Hotkeys.",new AcceptableValueList<string>("QWERTZ","QWERTY")));
+        Keep=Config.Bind("Backups","KeepLatest",BackupCleanup.DefaultKeep,new ConfigDescription("Backups retained per configuration during manual cleanup. No automatic cleanup.",new AcceptableValueList<int>(BackupCleanup.Retention)));
+        KeepRow=Extras.Bind(Config,Keep.Definition);KeepRow.Unknown=false;
         LayoutRow=Extras.Bind(Config,Layout.Definition);LayoutRow.Unknown=false;
         ToggleRow=Extras.Bind(Config,Key.Definition);ToggleRow.Unknown=false;
         Logger=Log;
@@ -44,7 +48,7 @@ public sealed partial class Window:MonoBehaviour
     readonly ModFilter filter=new();
     List<Group> groups { [HideFromIl2Cpp] get=>filter.Visible; }
     bool picking;
-    readonly Saver writer=new(Path.Combine(Paths.ConfigPath,"ReduxBackups",DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")));
+    readonly Saver writer=new(Path.Combine(Paths.ConfigPath,"ReduxBackups"));
     GameObject blocker;
     int index,page;
     bool opened,wasVisible,requestedPause,fromMenu;
@@ -218,6 +222,8 @@ public sealed partial class Window:MonoBehaviour
     int resumePage;
     [HideFromIl2Cpp]
     void Close(){
+        backups=confirmCleanup=false;
+        ResetRestore();
         if(!opened)return;
         resumeOptions=gamePage;resumeKeys=board;
         resumePage=optionPage;
