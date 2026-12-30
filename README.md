@@ -47,3 +47,7 @@ Install the IL2CPP build of BepInEx used by your Easy Red 2 installation. Run th
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits and license scope](NOTICE.md)
 
 **Make your OWN experience. We just make it easier.**
+
+---
+
+*All I wanted was a minimap. With a black circle.*
