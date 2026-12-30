@@ -4,17 +4,17 @@
 ## Downloads
 
 [![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)
-[![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.7.1/Redux-Control-Center-v0.7.1.zip)
+[![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.8.0/Redux-Control-Center-v0.8.0.zip)
 [![Download Personal Modpack QoL](https://img.shields.io/badge/Download-Personal%20Modpack%20QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.2.0/GobbyLab-Redux-QoL-v0.2.0.zip)<br>
 [![Download Redux Combat Feed](https://img.shields.io/badge/Download-Redux%20Combat%20Feed-92463f?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/combatfeed-v0.2.4/Redux-Combat-Feed-v0.2.4.zip)
 [![Download Map Data Pack](https://img.shields.io/badge/Download-Map%20Data%20Pack-735319?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip)
-[![Download GobbyLab Plugin Updater](https://img.shields.io/badge/Download-Plugin%20Updater-7543ad?style=for-the-badge)](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.3.0/GobbyLab.Plugin.Updater-1.3.0.zip)
+[![Download GobbyLab Plugin Updater](https://img.shields.io/badge/Download-Plugin%20Updater-7543ad?style=for-the-badge)](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.4.0/GobbyLab.Plugin.Updater-1.4.0.zip)
 
 **Choose the ZIP for the component you want.** Each plugin has its own version. GitHub’s “Latest” label applies to just one release. The buttons above point to the current downloads for each component.
 
 **Only the GobbyLab Plugin Updater updates itself automatically.** Starting with 1.2.0, it checks for a newer stable build at startup, verifies the signed ZIP and restarts before showing the window. **Plugin updates always require a click.** Choose **Update** for one installed plugin or **Update All** for all available upgrades.
 
-**Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.3.0/GobbyLab.Plugin.Updater-1.3.0.zip) before updating Redux Control Center. Older builds expect the former ZIP name.
+**Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.4.0/GobbyLab.Plugin.Updater-1.4.0.zip) before updating Redux Control Center. Older builds expect the former ZIP name.
 
 Close Easy Red 2 before updating plugins. Run the updater from a writable folder outside the game. For first-time plugin installations, use the individual downloads above.
 
@@ -25,7 +25,7 @@ Close Easy Red 2 before updating plugins. Run the updater from a writable folder
 | Component | Version | Function |
 |---|---|---|
 | [Redux Minimap](components/minimap/map) | 0.6.10 | Rotating map, compass, orders, objectives, supplies and optional Battle Hardened routes |
-| [Redux Control Center](components/configurator/config) | 0.7.1 | F11 mod settings, search, undo, hotkeys and game settings including Workshop LUT selection |
+| [Redux Control Center](components/configurator/config) | 0.8.0 | F11 mod settings, search, undo, hotkeys and game settings including Workshop LUT selection, plus [backup restore and cleanup](docs/usage.md#configuration-backups) |
 | [Redux Combat Feed](components/combatfeed/src) | 0.2.4 | Battlefield feed and personal kill cards with optional QoL nicknames |
 | [Personal Modpack QoL](components/QoL) | 0.2.0 | Player Names, rock traversal and AI targeting filters. New Iwo Jima stones await a targeted vehicle test |
 
