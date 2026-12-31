@@ -4,7 +4,7 @@
 
 Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
-## Personal Modpack QoL 0.2.1
+## Redux QoL 0.2.1
 
 - After death, choose **Leave current squad and redeploy** to return to squad and vehicle selection. Enabled by default. Toggle it during play under **Quality of Life → 05 - Respawn**.
 
@@ -17,7 +17,7 @@ Older downloads and updater versions use the name Redux Configurator for Redux C
 - Use the mouse wheel or Previous and Next to page through configurations and saved versions.
 - Preview changed settings by section and display name before confirming a full restore. Compare Current with After restore and review default and file-only values.
 
-## Personal Modpack QoL 0.2.0
+## Redux QoL 0.2.0
 
 - Adds Player Names to QoL. By default, the game nickname replaces the soldier name for human players and the extra co-op line is hidden.
 - Change replacement and both label switches independently during play. Disabling Player Names restores normal labels and names for new events.
@@ -69,7 +69,7 @@ Older downloads and updater versions use the name Redux Configurator for Redux C
 
 **Using Updater 1.1.0 or earlier?** [Upgrade the updater manually once](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/latest) before updating Redux Control Center. Older builds expect the former ZIP name.
 
-## Personal Modpack QoL 0.1.22
+## Redux QoL 0.1.22
 
 Retains the adapted sfg1145 Rockfix 0.1.12 integration and cluster catalogue. Adds a guarded fallback for renamed map-prop callbacks, checks for invalid terrain data and a narrow Iwo Jima cliff_rock_1b rule. Cassino confirmed an actual callback and local incremental indexing. **A targeted vehicle test on the new Iwo Jima rocks is still pending.**
 
