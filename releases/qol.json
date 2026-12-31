@@ -3,10 +3,10 @@
   "repository": "AFisoW/Easy-Red-2-Redux",
   "component": "qol",
   "pluginId": "er2.personalmodpack.qol",
-  "version": "0.2.0",
-  "tag": "qol-v0.2.0",
-  "asset": "GobbyLab-Redux-QoL-v0.2.0.zip",
-  "archiveSha256": "89cdae27971b171f3c93f0eba95fb1beecd25e11b9be8f7daa6b3fddeb0cd0b1",
+  "version": "0.2.1",
+  "tag": "qol-v0.2.1",
+  "asset": "GobbyLab-Redux-QoL-v0.2.1.zip",
+  "archiveSha256": "fd8bff4ff49a1e619e411f129cf40aed2636a23a47ebe2c3f8c2a042773e229a",
   "dll": "ER2_PersonalModpack_QoL.dll",
-  "dllSha256": "d136e700ee9506f1b30907b83575fedb5751f23d5e3f1f33ed27d1a5a7fa2029"
+  "dllSha256": "a1aaf80d8af76b11304870b46fd8e14666ca4db986fbd0b51a26764bc0d3bd02"
 }
