@@ -5,7 +5,7 @@
 
 [![Download Redux Minimap](https://img.shields.io/badge/Download-Redux%20Minimap-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/minimap-v0.6.10/GobbyLab-Redux-Minimap-v0.6.10.zip)
 [![Download Redux Control Center](https://img.shields.io/badge/Download-Redux%20Control%20Center-185b94?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/configurator-v0.8.0/Redux-Control-Center-v0.8.0.zip)
-[![Download Personal Modpack QoL](https://img.shields.io/badge/Download-Personal%20Modpack%20QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.2.1/GobbyLab-Redux-QoL-v0.2.1.zip)<br>
+[![Download Redux QoL](https://img.shields.io/badge/Download-Redux%20QoL-146c53?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/qol-v0.2.1/GobbyLab-Redux-QoL-v0.2.1.zip)<br>
 [![Download Redux Combat Feed](https://img.shields.io/badge/Download-Redux%20Combat%20Feed-92463f?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/combatfeed-v0.2.4/Redux-Combat-Feed-v0.2.4.zip)
 [![Download Map Data Pack](https://img.shields.io/badge/Download-Map%20Data%20Pack-735319?style=for-the-badge)](https://github.com/AFisoW/Easy-Red-2-Redux/releases/download/mapdata-v2026.12.27/GobbyLab-Redux-MapData-v2026.12.27.zip)
 [![Download GobbyLab Plugin Updater](https://img.shields.io/badge/Download-Plugin%20Updater-7543ad?style=for-the-badge)](https://github.com/AFisoW/GobbyLab-Plugin-Updater/releases/download/v1.4.0/GobbyLab.Plugin.Updater-1.4.0.zip)
