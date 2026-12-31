@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace ER2PersonalModpack.QoL;
 
-[BepInPlugin("er2.personalmodpack.qol", "Easy Red 2 Personal Modpack QoL", "0.2.0")]
+[BepInPlugin("er2.personalmodpack.qol", "Easy Red 2 Personal Modpack QoL", "0.2.1")]
 public sealed class Plugin : BasePlugin
 {
     internal static ConfigEntry<bool> InfantryEnabled = null!;
@@ -94,10 +94,12 @@ public sealed class Plugin : BasePlugin
             RockTraversalHeight, Log);
 
         PlayerNames.Configure(Config);
+        Redeploy.Configure(Config);
         LiveConfig.Start(Config);
         _harmony = new Harmony("er2.personalmodpack.qol");
         _harmony.PatchAll(typeof(Plugin).Assembly);
         PlayerNames.Install(_harmony);
+        Redeploy.Install(_harmony);
 
         // Stage06 manager-host lifecycle experiment (2026-11-06):
         // Host injected MonoBehaviours using the supported BepInEx BasePlugin.AddComponent<T>()
@@ -147,7 +149,7 @@ public sealed class Plugin : BasePlugin
             Log.LogError("Integrated Rockfix manager-host attach failed: " + ex);
         }
 
-        Log.LogInfo("Easy Red 2 Personal Modpack QoL v0.2.0 player names test 2 loaded; RockfixFastStart=" + RockTraversalFastStart.Value + "; " +
+        Log.LogInfo("Easy Red 2 Personal Modpack QoL v0.2.1 redeploy test 2 loaded; RockfixFastStart=" + RockTraversalFastStart.Value + "; " +
                     "legacy R4.2 physics prototype absent; Rockfix 0.1.12 enabled=" + RockTraversalEnabled.Value + "; " +
                     "collision master=" + CollisionEnabled.Value + " (must be false); " +
                     "independent audit=" + IndependentRockDiagnosticEnabled.Value +
@@ -161,6 +163,7 @@ public sealed class Plugin : BasePlugin
     public override bool Unload()
     {
         PlayerNames.Stop();
+        Redeploy.Stop();
         _harmony?.UnpatchSelf();
         // Unpatch hooks before restoring physics contacts.
         ER2RockTraversal.CampaignPreload.Shutdown();

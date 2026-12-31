@@ -19,10 +19,13 @@ public sealed class VehicleCollisionRunner : MonoBehaviour
     public void OnEnable() => Plugin.Logger.LogInfo("COLLISION RUNNER OnEnable reached (R4.2 READ-ONLY)");
     public void Start() => Plugin.Logger.LogInfo("COLLISION RUNNER Start reached (R4.2 READ-ONLY)");
 
+    public void OnGUI() => Redeploy.Draw();
+
     public void Update()
     {
         LiveConfig.Poll(Time.unscaledTime);
         PlayerNames.Tick(Time.unscaledTime);
+        Redeploy.Tick(Time.unscaledTime);
         if (!_firstUpdateLogged)
         {
             _firstUpdateLogged = true;

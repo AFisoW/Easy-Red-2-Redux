@@ -4,6 +4,10 @@
 
 Older downloads and updater versions use the name Redux Configurator for Redux Control Center.
 
+## Personal Modpack QoL 0.2.1
+
+- After death, choose **Leave current squad and redeploy** to return to squad and vehicle selection. Enabled by default. Toggle it during play under **Quality of Life → 05 - Respawn**.
+
 ## Redux Control Center 0.8.0
 
 - Open Backups from the F11 mod settings footer. Keep 1, 3, 5 (default), 10 or 20 backups per configuration.

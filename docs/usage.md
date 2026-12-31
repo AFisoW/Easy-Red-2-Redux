@@ -50,13 +50,17 @@ Install one copy of `ER2.ReduxCombatFeed.dll`. The top-left feed shows six event
 
 The game can report a victim without an identifiable shooter or item. A generic cause or a victim-only line may remain. Distance is estimated at impact. Similar distance and timing alone do not prove a personal kill.
 
-Combat Feed 0.2.4 can use [Player Names](#player-names) from QoL 0.2.0. Update both plugins for this integration. The feed also works without QoL.
+Combat Feed 0.2.4 can use [Player Names](#player-names) from QoL 0.2.0 or later. Update both plugins for this integration. The feed also works without QoL.
 
 ## Personal Modpack QoL
 
 Install `ER2_PersonalModpack_QoL.dll` once. The plugin includes an adapted Rockfix. Avoid loading a second standalone Rockfix or duplicate targeting filters. In Redux Control Center, choose **Quality of Life → 03 - Vehicle MG**. Both settings apply on the next relevant check. Restart the game after changing `RockTraversalEnabled` or `RockTraversalFastStart`.
 
 Cassino confirmed the map-prop callback. A targeted vehicle test on the new Iwo Jima rocks is still pending.
+
+### Redeploy
+
+After death, choose **Leave current squad and redeploy** to return to squad and vehicle selection. Enabled by default. Toggle it during play under **Quality of Life → 05 - Respawn**. The button disappears once you choose a surviving squad member or redeploy. You can also set `ShowRedeployButton` in `BepInEx/config/er2.personalmodpack.qol.cfg`. ImmersiveHUD is optional.
 
 ### Player Names
 
