@@ -27,7 +27,7 @@ Close Easy Red 2 before updating plugins. Run the updater from a writable folder
 | [Redux Minimap](components/minimap/map) | 0.6.10 | Rotating map, compass, orders, objectives, supplies and optional Battle Hardened routes |
 | [Redux Control Center](components/configurator/config) | 0.8.0 | F11 mod settings, search, undo, hotkeys and game settings including Workshop LUT selection, plus [backup restore and cleanup](docs/usage.md#configuration-backups) |
 | [Redux Combat Feed](components/combatfeed/src) | 0.2.4 | Battlefield feed and personal kill cards with optional QoL nicknames |
-| [Personal Modpack QoL](components/QoL) | 0.2.1 | Redeploy, Player Names, rock traversal and AI targeting filters. New Iwo Jima stones await a targeted vehicle test |
+| [Redux QoL](components/QoL) | 0.2.1 | Redeploy, Player Names, rock traversal and AI targeting filters. New Iwo Jima stones await a targeted vehicle test |
 
 ### [Player Names](docs/usage.md#player-names)
 
@@ -42,7 +42,7 @@ Install the IL2CPP build of BepInEx used by your Easy Red 2 installation. Run th
 - **Redux Minimap** requires local [map data](docs/map-data.md). Use a compatible Immersive HUD cache or the separate data pack. No tactical AI plugin is required.
 - **Redux Control Center** opens with F11 and remembers your last view during the session. For read-only game sliders, [learn their ranges once](docs/usage.md#game-settings). Older updater versions and ZIPs use **Redux Configurator**. The plugin file remains `Redux.ModConfigurator.dll`. Install it only once.
 - **Redux Combat Feed** has separate [feed and card settings](docs/usage.md#redux-combat-feed). For game options see [Game Settings](docs/usage.md#game-settings).
-- **Personal Modpack QoL** includes [Redeploy](docs/usage.md#redeploy), rock traversal and AI targeting filters. See [settings and compatibility](docs/usage.md#personal-modpack-qol).
+- **Redux QoL** includes [Redeploy](docs/usage.md#redeploy), rock traversal and AI targeting filters. See [settings and compatibility](docs/usage.md#personal-modpack-qol).
 
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits and license scope](NOTICE.md)
 
